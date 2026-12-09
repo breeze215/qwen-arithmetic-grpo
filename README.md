@@ -2,7 +2,7 @@
 
 NYU Tandon Deep Learning (Fall 2026), Project 2
 
-**Team Punters:** Uvindu Salgado (uis202@nyu.edu) and Michael Wang (mzw2010@nyu.edu)
+**Team sharks:** Uvindu Salgado (uis202@nyu.edu) and Michael Wang (mzw2010@nyu.edu)
 Kaggle competition: *NYU Tandon Deep Learning F26 - Project 2* (arithmetic reasoning with LoRA and GRPO)
 Report: [`report/report.pdf`](report/report.pdf)
 
