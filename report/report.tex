@@ -1,0 +1,441 @@
+\documentclass{article}
+\usepackage{arxiv}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[none]{hyphenat}
+\usepackage{hyperref}
+\usepackage{url}
+\usepackage{booktabs}
+\usepackage{amsfonts,amsmath}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{natbib}
+\usepackage{caption}
+\usepackage{enumitem}
+\usepackage{fancyvrb}
+\setlist{nosep,leftmargin=*}
+\setlength{\emergencystretch}{2em}
+\hypersetup{colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue!60!black}
+\renewcommand{\headeright}{}
+\renewcommand{\undertitle}{Project report}
+\renewcommand{\shorttitle}{NYU Tandon Deep Learning F26, Project 2}
+\date{December 2026}
+
+% Private leaderboard scores: fill in after the competition closes on December 13, 2026.
+\newcommand{\privMtwo}{pending}
+\newcommand{\privMthree}{pending}
+
+\title{Teaching Qwen2.5-0.5B to Split Multiplications with LoRA and GRPO}
+
+\author{
+  Uvindu Salgado \\ uis202 \\ \texttt{uis202@nyu.edu}
+  \And
+  Michael Wang \\ mzw2010 \\ \texttt{mzw2010@nyu.edu}
+}
+
+\begin{document}
+\maketitle
+
+\begin{center}
+\textbf{Kaggle team:} Punters \quad$\cdot$\quad
+\textbf{Code:} \url{https://github.com/breeze215/qwen-arithmetic-grpo}
+\end{center}
+
+\begin{abstract}
+We improve Qwen2.5-0.5B-Instruct on integer arithmetic with a LoRA adapter of 946,176 parameters, trained only with
+GRPO on the 1,800 training questions. The frozen model answers 46.3\% of the validation questions and the supplied GRPO
+baseline 47.0\%. Our two final submissions answer 98.7\% and 99.3\%, and both get 594 of the 600 questions that no run of
+theirs trained on. They score 98.3\% and 97.8\% on the public leaderboard. Two changes did most of the work. A worked
+example in the prompt raised validation accuracy from 54\% to 94\% under the same GRPO settings. A reward bonus for
+splitting a two-digit multiplication into tens and ones then took the hardest question type, $a \times b - c$, from
+about 59\% to 90\% on unseen questions, but only when the bonus was paid whether or not the answer line parsed. The same
+bonus paid only for parseable answers never fired. After that, about 97\% of training questions were answered correctly
+in every sampled completion, so most GRPO groups had no reward variance and gave no gradient. Training only on questions
+with mixed results and sampling at a higher temperature each added about 2 of 600 questions. We report all 39 training
+runs, including a run that collapsed onto copying the prompt's example answer and scored 0 on the leaderboard.
+\end{abstract}
+
+\section{Overview}
+
+Each question is an integer expression of one of six types: $a+b$ and $a-b$ (easy), $a \times b$ with a one-digit $b$
+and $a + b \times c$ (medium), and $(a-b) \times c$ and $a \times b - c$ (hard), with two-digit $a$ and $b$. There are
+1,800 training questions, 300 validation questions and 600 test questions, each split evenly across the six types. The
+model gets one greedy completion of at most 128 new tokens, and the supplied parser accepts it only if the last line is
+\texttt{FINAL:} followed by an integer and no other line starts with \texttt{FINAL:}. Kaggle scores 180 test questions on
+the public leaderboard and the other 420 on the private one. We may train a LoRA adapter \citep{hu2022lora} of at most
+1,000,000 parameters on the training questions, and GRPO \citep{shao2024deepseekmath} must be part of the training.
+
+\paragraph{Summary of findings.}
+\begin{itemize}
+  \item \textbf{Final models.} LoRA rank 7 on the query, key, value and output projections of all 24 layers, 946,176
+  parameters. Both start from the same model (M1) and differ in their last stage. M2 trains on questions M1 sometimes gets
+  wrong; M3 samples at temperature 1.3. M2 scores 98.7\% on validation, 98.3\% public and \privMtwo{} private; M3 scores
+  99.3\%, 97.8\% and \privMthree{}.
+  \item \textbf{The prompt mattered most.} With the starter prompt, our first GRPO run reached 54\% on validation. With a
+  worked example that splits a multiplication into parts, the same settings reached 94\%.
+  \item \textbf{A shaping bonus has to be reachable.} A bonus of 0.2 for splitting $a \times b$ into tens and ones only
+  worked when it was also paid to completions whose answer line did not parse (Section~\ref{sec:gated}).
+  \item \textbf{The model ran out of training signal.} By the end, 95\% of GRPO groups had identical rewards. Filtering for
+  questions with mixed results (in the spirit of DAPO, \citealp{yu2025dapo}) and a higher sampling temperature were our
+  last two gains, about 2 questions in 600 each.
+  \item \textbf{Remaining errors are carries.} Every remaining mistake of M2 and M3 is on $a \times b - c$, and 11 of the 12
+  are off by exactly 10 or 100: the model splits correctly and then drops a carry or borrow.
+\end{itemize}
+
+\section{Methodology}
+
+\subsection{Evaluation protocol}
+\label{sec:eval}
+The validation set is too small to compare models that get 98 to 99\% of it right: one question is a third of a point.
+So we also set aside 300 training questions (50 per type, random seed 0) in \texttt{holdout.csv}, and no run after session
+3 trained on them. We call validation plus this hold-out set the \emph{600 unseen questions} and use the count of correct
+answers on them to compare models and choose checkpoints. At 99\% accuracy, a score on 600 questions has a standard error
+of about 0.4 points (2.4 questions). Evaluation uses \texttt{predict.py}, the same script that writes our submissions:
+the fixed prompt, greedy decoding, at most 128 new tokens, batches of 32 and the supplied parser. Every evaluation ran on
+the saved checkpoints and wrote each completion to a file, so all per-type numbers and rates in this report are recomputed
+from those files.
+
+\subsection{Model and adapter}
+The base model is Qwen2.5-0.5B-Instruct \citep{qwen2025qwen25}, frozen and run in float16 on T4 GPUs
+\citep{micikevicius2018mixed}, with the LoRA weights kept in float32. Each of its 24 layers has query and output
+projections of size $896 \times 896$ and, because of grouped query attention, key and value projections of size
+$896 \times 128$. A rank-$r$ adapter on a $d_{in} \times d_{out}$ matrix costs $r(d_{in}+d_{out})$ parameters.
+Table~\ref{tab:lora} lists the three configurations we used. Rank 7 is the largest rank that fits the budget on all four
+attention projections; rank 8 would need 1,081,344.
+
+\begin{table}[h]
+\centering\small
+\caption{Adapter configurations. All use no dropout. Counts are read from the saved adapter files in \texttt{results.ipynb}.}
+\label{tab:lora}
+\begin{tabular}{lcccr}
+\toprule
+Adapter & Matrices (all 24 layers) & Rank & Alpha & Parameters \\
+\midrule
+Supplied baseline & query, value & 8 & 16 & 540,672 \\
+All linear layers & query, key, value, output, gate, up, down & 1 & 32 & 549,888 \\
+\textbf{Ours (final)} & query, key, value, output & 7 & 32 & \textbf{946,176} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Prompt}
+\label{sec:prompt}
+The starter prompt asks for brief working and a \texttt{FINAL:} line. Our final prompt (p2) asks for one operation per line,
+tells the model to split the second factor of a two-digit multiplication into tens and ones, and shows one worked example:
+
+\begin{Verbatim}[fontsize=\footnotesize,frame=single,framesep=2mm]
+Example for 76 * 92 - 36:
+76 * 90 = 6840
+76 * 2 = 152
+6840 + 152 = 6992
+6992 - 36 = 6956
+FINAL: 6956
+\end{Verbatim}
+
+The example is training question \texttt{train\_0005}, which we removed from training. Our first prompt (p1) used an example
+that is in no split (\texttt{34 * 27 - 15}). The prompt is the same for every question and does not use the question's
+difficulty label or id. With p2 the frozen model answers nothing correctly: it ignores the format, writing a
+\LaTeX{}-style answer without a \texttt{FINAL:} line on 260 of 300 validation questions. GRPO has to teach the format
+first.
+
+\subsection{Reward}
+\label{sec:reward}
+The supplied reward gives 1.0 for a correct answer, 0.1 for a parseable wrong answer and 0 otherwise. We changed it in
+three ways, all computed from the question and completion text with the training label, without doing any arithmetic.
+\begin{itemize}
+  \item \textbf{Split bonus.} An extra 0.2 when, on an $a \times b - c$ question, the completion contains a product in which
+  exactly one factor is $a$ or $b$ (for example \texttt{76 * 90}). It is \emph{ungated}: paid even when the answer line
+  does not parse. The gated version paid it only to parseable answers.
+  \item \textbf{Copy guard.} A wrong answer equal to a number in the worked example scores 0 (Section~\ref{sec:collapse}).
+  \item \textbf{Format credit.} We keep the 0.1 for a parseable wrong answer when training from the base model, where it
+  teaches the format, and set it to 0 when continuing a trained model, where every answer already parses.
+\end{itemize}
+This bonus is not potential-based in the sense of \citet{ng1999shaping}, so in principle it can change which behavior is
+optimal. In practice the model that splits is also the more accurate one, and the bonus is small next to the 1.0 for a
+correct answer.
+
+\subsection{GRPO}
+We use the GRPO trainer of TRL 0.18.1 \citep{vonwerra2020trl} with PEFT \citep{mangrulkar2022peft} and Transformers
+\citep{wolf2020transformers}. For each question the model samples a group of completions. Each completion's advantage is
+its reward minus the group mean, divided by the group's standard deviation, and the policy gradient pushes up
+completions with positive advantage, with PPO-style clipping \citep{schulman2017ppo}. We use the Dr.~GRPO loss
+\citep{liu2025drgrpo}, which sums token losses and divides by a constant instead of by each completion's length, and no
+KL penalty ($\beta=0$), so no reference model is needed. From the base model: groups of 8 completions for 4 questions per
+step, temperature 1.0, learning rate $3\times10^{-5}$, one pass over the training questions (375 steps). When continuing a
+trained model: learning rate $10^{-5}$ and groups of 8 or 16. The learning rate is constant after 10 warmup steps.
+
+\subsection{The experiments}
+Table~\ref{tab:runs} summarizes the 39 runs, grouped into nine Kaggle notebooks in the order we ran them. Uvindu ran
+sessions 1 to 5 and the final session, and Michael ran M1, M2 and M3. Every run, with its settings and scores, is in
+\texttt{results/runs.csv}.
+
+\begin{table}[h]
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\caption{All 39 runs by notebook. ``Unseen'' is the best checkpoint's count of correct answers on the 600 unseen
+questions (validation plus hold-out); sessions 1 to 3 had no hold-out set, so for them we give validation accuracy.
+Public is the Kaggle public score of the submission made from that notebook. Bold rows are our two final submissions.}
+\label{tab:runs}
+\begin{tabular}{rlp{7.1cm}ccc}
+\toprule
+\# & Notebook & What it tried & Runs & Best & Public \\
+\midrule
+1 & Session 1 & Supplied baseline; first GRPO runs with prompt p1; adapter placement; learning rate & 4 & val 94.3\% & 93.3\% \\
+2 & Session 2 & Prompt p2 with a gated split bonus, data weighted toward $a \times b - c$; the starter prompt for comparison & 4 & val 0\% (p2) & 0.0\% \\
+3 & Session 3 & Learn the format first (100 steps), then add the gated split bonus & 6 & val 95.3\% & 91.7\% \\
+4 & Session 4 & Bonus from step 0: none, gated, ungated, ungated at temperature 1.2 & 4 & 587 & 97.8\% \\
+5 & Session 5 & Continue session 4's model; seeds 1 and 2 from the base model & 4 & 591 & 97.8\% \\
+6 & M1 & Continue session 4's model at learning rate $10^{-5}$ on data weighted toward hard types; seed 7 & 4 & 592 & 98.3\% \\
+\textbf{7} & \textbf{M2} & \textbf{Train only on questions M1 gets right in some but not all of 16 samples, twice}; prompt p3 & 5 & \textbf{594} & \textbf{98.3\%} \\
+\textbf{8} & \textbf{M3} & \textbf{Continue M1 at sampling temperature 1.3}; temperatures 1.6 and filtering & 4 & \textbf{594} & \textbf{97.8\%} \\
+9 & Final & Continue M2: $a \times b - c$ only with groups of 16; bonus for small addition steps & 4 & 594 & not submitted \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Experiments That Did Not Pan Out}
+\label{sec:wrong}
+
+\subsection{Collapse onto the example's answer}
+\label{sec:collapse}
+In session 2 we switched to prompt p2 and weighted the training data toward $a \times b - c$, which made up two thirds of
+it, because that type was our weakest. Every run with p2 in that session collapsed within 20 steps: every completion became the
+eight tokens \texttt{FINAL: 6956}, the answer of the worked example. This is what the reward encourages. The frozen
+model gets about 2\% of $a \times b - c$ questions right and with p2 rarely produces a parseable answer, so the cheapest
+reward available is the 0.1 format credit, and copying the example's last line earns it every time. Once all 16
+completions in a group give the same answer, they get the same reward, every advantage is 0, and GRPO has no gradient
+to leave. From step 35 on, 100\% of groups had zero reward variance. We submitted one of these models without checking
+its predictions, and it scored 0.0 on the public leaderboard. Two fixes followed: the copy guard (Section~\ref{sec:reward}),
+and a check that refuses to write a submission file when one answer accounts for more than a few percent of the test
+predictions.
+
+\subsection{A bonus the model never earns has no effect}
+\label{sec:gated}
+In session 3 we first trained 100 steps without the bonus to learn the format, then added the gated split bonus. The
+split rate on $a \times b - c$ stayed at 0\% throughout, and the result was no better than training without a bonus. In
+session 4 we ran the bonus from step 0, gated and ungated, side by side with a run without it (Figure~\ref{fig:split},
+Table~\ref{tab:var}). The gated run is indistinguishable from the run without a bonus: neither ever splits, and both get
+558 of 600. The ungated run splits on 94\% of unseen $a \times b - c$ questions and gets 587.
+
+The training logs show why. At the start, about 65\% of completions run past the 128-token limit, and many of those are
+the ones attempting the long split. Within 25 steps the model learns to answer in about 24 tokens, because short direct
+answers are the ones that parse. With the gated bonus, a splitting completion earns nothing extra until it parses, and
+it rarely does, so splitting disappears with the long completions before the bonus is ever paid. With the ungated bonus,
+splitting is worth 0.2 even while it is too long to parse. That keeps it in the samples long enough for the model to
+learn to finish it with a valid answer, after which a correct split earns 1.2.
+
+Whether splitting appears also depends on the seed. Of four runs with the ungated bonus from the base model, three
+reached a split rate of 94 to 96\% (580 to 591 of 600). Seed 1 reached 14\% at step 100, then dropped to 1\%, and its best checkpoint got 559,
+level with the runs that never split. The ungated run at temperature 1.2 never split either.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\linewidth]{../figures/fig_split_emergence.pdf}
+\caption{Left: share of the 100 unseen $a \times b - c$ questions on which the model splits the product, by checkpoint.
+Right: correct answers out of the 600 unseen questions. Runs that split end between 580 and 591; runs that do not split,
+including the gated bonus and seed 1, end between 553 and 559.}
+\label{fig:split}
+\end{figure}
+
+\subsection{Running out of training signal}
+\label{sec:signal}
+A GRPO group gives a gradient only if its completions get different rewards. Once a model splits reliably, it answers
+almost every training question correctly in every sample. In the last quarter of training, 96\% of session 4's groups had
+zero reward variance, and 97\% of M1's (Figure~\ref{fig:curves}). Sampling 16 completions for each training question
+with M1 at temperature 1.0, 1,457 of the 1,499 questions were always right, 8 always wrong and only 34 mixed. Further
+training mostly repeated the same few updates. Continuing M1 for another 300 steps on all questions gave 592 of 600,
+exactly where it started. We tried three ways to get more signal.
+\begin{itemize}
+  \item \textbf{Filtering (M2).} Training only on the 36 questions with mixed results raised the share of groups with
+  reward variance from 2\% (the same settings on all questions) to 26\%. After 150 steps we re-sampled and filtered again (27 questions) for another 150 steps.
+  This gave 594 of 600, against 592 for the same 300 steps on all questions.
+  \item \textbf{Temperature (M3).} A higher sampling temperature produces more mixed groups: at 1.3, 20\% of questions are
+  mixed (Figure~\ref{fig:temp}), while sampled accuracy only drops from 98.8\% to 97.5\%. At 1.6 sampled accuracy falls to
+  83\% and most wrong answers no longer parse. Training at 1.3 reached 594 at its first checkpoint (step 100) and fell to
+  589 to 590 after that; training at 1.6 reached 593.
+  \item \textbf{Targeting the remaining errors (final session).} Because almost every remaining error is a carry in a
+  four-digit addition or subtraction, we tried prompt p3, which tells the model to add the hundreds separately and to
+  subtract tens and ones separately, with a bonus for doing so, and also training on $a \times b - c$ only. None beat 594.
+  The model took small steps on 3\% of unseen $a \times b - c$ questions, no more often than M2 already did.
+\end{itemize}
+Each of these gains is 2 questions in 600, less than the standard error of the count. We also chose the best checkpoint
+of each run by the same 600 questions, so 594 is optimistic: picking the best of several noisy scores overstates the
+winner.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\linewidth]{../figures/fig_temperature.pdf}
+\caption{Sampling M1 16 times on each of the 1,499 training questions. Left: share of questions with mixed results (log
+scale). Right: accuracy of all sampled answers.}
+\label{fig:temp}
+\end{figure}
+
+\subsection{Other things that did not help}
+\begin{itemize}
+  \item \textbf{Rank 1 on all seven linear layers} reached 86.3\% on validation, against 93.7\% for rank 7 on the attention
+  projections at the same learning rate. It also had fewer parameters (549,888 against 946,176), so this compares
+  configurations, not placement alone.
+  \item \textbf{Weighting continuation data toward hard types} (M1) gave 592 against 591 for uniform data, and a learning
+  rate of $3\times10^{-5}$ instead of $10^{-5}$ gave 589. Neither difference is meaningful at this sample size.
+  \item \textbf{Larger groups.} With no split bonus, groups of 16 for 2 questions reached 95.3\% on validation against
+  94.0\% for groups of 8 for 4 questions, a difference of 4 questions.
+\end{itemize}
+
+\subsection{Engineering mistakes}
+\begin{itemize}
+  \item \textbf{No check on the submission file} before session 2, as above.
+  \item \textbf{The wrong metric for choosing the pair.} Kaggle ranks a team by the better of its two final submissions.
+  We first ranked pairs by how many questions \emph{either} model got right, which rewards pairs that disagree. The right
+  quantity is the expected maximum of the two private scores, which we estimate by bootstrap resampling
+  \citep{efron1993bootstrap} of 420-question test sets from the 600 unseen questions.
+  \item \textbf{Mislabelled runs.} Matching submissions to runs by name prefix attached two scores to the wrong run. We
+  now match on notebook, run and checkpoint, and check adapter files by SHA-256 hash.
+\end{itemize}
+
+\section{Results}
+
+\paragraph{Final models.} M2 and M3 descend from the same models: session 4's ungated run (375 steps from the base model,
+56 minutes), then M1 (467 steps on data weighted toward hard types, 73 minutes). M2 then trains two rounds of 150 steps
+on filtered questions (26 and 15 minutes, plus about 20 minutes of sampling for each filtering pass). M3 trains 100 steps
+at temperature 1.3 (about 13 minutes). All runs used one NVIDIA T4 on Kaggle, usually shared by two runs, with a peak of
+2.3 to 2.8 GiB of GPU memory per run. Our 39 runs took 1,853 run-minutes in total. Both final adapters have 946,176
+trainable parameters (Table~\ref{tab:lora}). Our final score is the better of their two private scores: \privMtwo{} for
+M2 and \privMthree{} for M3.
+
+\begin{table}[h]
+\centering\small
+\setlength{\tabcolsep}{4.5pt}
+\caption{Base model, supplied baseline and our models. Easy, Medium and Hard are validation accuracy on the 100 questions
+of each difficulty, and $a{\times}b{-}c$ on the 50 validation questions of that type. Hold-out is our 300 held-out
+training questions. Public is the Kaggle public leaderboard (180 questions). The supplied baseline is
+\texttt{baseline.py} as given: 150 GRPO steps, groups of 4, at most 64 new tokens.}
+\label{tab:main}
+\begin{tabular}{lccccccccc}
+\toprule
+Model & Prompt & Val & Easy & Med. & Hard & $a{\times}b{-}c$ & Hold-out & Unseen & Public \\
+\midrule
+Frozen base model & starter & 46.3 & 95 & 41 & 3 & 2 & & & \\
+Frozen base model & p2 & 0.0 & 0 & 0 & 0 & 0 & & & \\
+Supplied GRPO baseline & starter & 47.0 & 96 & 43 & 2 & 0 & & & \\
+\midrule
+Session 1 (submission 1) & p1 & 94.3 & 100 & 99 & 84 & 68 & & & 93.3 \\
+Session 4, ungated bonus & p2 & 97.7 & 99 & 99 & 95 & 90 & 98.0 & 587 & 97.8 \\
+M1 & p2 & 99.0 & 100 & 100 & 97 & 94 & 98.3 & 592 & 98.3 \\
+\textbf{M2 (final)} & p2 & \textbf{98.7} & 100 & 100 & 96 & 92 & \textbf{99.3} & \textbf{594} & \textbf{98.3} \\
+\textbf{M3 (final)} & p2 & \textbf{99.3} & 100 & 100 & 98 & 96 & \textbf{98.7} & \textbf{594} & \textbf{97.8} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:main} compares the base model, the supplied baseline and our models. The supplied baseline barely moves
+the base model, by 0.7 points. With the starter prompt the model answers easy questions but almost never the hard ones,
+and 150 steps with groups of 4 and a 64-token limit do not change how it works. Our models answer every easy and medium
+validation question. On the 600 unseen questions, M2 and M3 get all 500 questions of the other five types right and 94
+of the 100 $a \times b - c$ questions.
+
+\paragraph{Controlled variations.} Table~\ref{tab:var} lists each comparison in which we changed one setting and kept
+the rest. The prompt and the ungated bonus are the only changes larger than the noise.
+
+\begin{table}[h]
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\caption{Controlled variations. Scores are validation accuracy (\%) or correct answers out of the 600 unseen questions.
+Split is the share of unseen $a \times b - c$ questions on which the model splits the product.}
+\label{tab:var}
+\begin{tabular}{llcclcc}
+\toprule
+Setting & A & Score & Split & B & Score & Split \\
+\midrule
+Prompt (from base) & starter & 54.0\% & 0\% & worked example p1 & 94.3\% & 2\% \\
+Adapter (lr $10^{-4}$) & rank 1, all layers & 86.3\% & 6\% & rank 7, attention & 93.7\% & 4\% \\
+Learning rate (p1) & $10^{-4}$ & 93.7\% & 4\% & $3\times10^{-5}$ & 94.3\% & 2\% \\
+Split bonus & none & 558 & 0\% & gated & 558 & 0\% \\
+Split bonus & gated & 558 & 0\% & ungated & 587 & 94\% \\
+Temperature (ungated, from base) & 1.2 & 559 & 2\% & 1.0 & 587 & 94\% \\
+Group size (no bonus) & 8 $\times$ 4 questions & 94.0\% & 0\% & 16 $\times$ 2 questions & 95.3\% & 0\% \\
+Continuation data & uniform & 591 & 94\% & weighted to hard & 592 & 94\% \\
+Continuation learning rate & $3\times10^{-5}$ & 589 & 94\% & $10^{-5}$ & 592 & 94\% \\
+Data after M1 & all questions & 592 & 93\% & two rounds of filtering & 594 & 93\% \\
+Temperature after M1 & 1.0 & 592 & 93\% & 1.3 & 594 & 94\% \\
+Small-step bonus after M2 & none ($a{\times}b{-}c$ only) & 593 & 94\% & ungated, prompt p3 & 594 & 94\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Training reward.} Figure~\ref{fig:curves} shows the mean reward of the sampled completions and their mean
+length during the runs that start from the base model. The supplied baseline stays near 0.5, close to its accuracy. Our runs climb from under 0.1 to about 0.9 within 60 steps, mostly by learning the format:
+completion length falls from about 110 tokens, most of them cut off at 128, to about 24. Only the ungated run's reward
+goes above 1 and its completions grow back to about 33 tokens, which is the split bonus being earned and the extra lines
+of the split.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\linewidth]{../figures/fig_training_curves.pdf}
+\caption{Mean sampled reward (including the split bonus) and mean completion length during training, smoothed over four
+logging points. Steps are optimizer steps.}
+\label{fig:curves}
+\end{figure}
+
+\paragraph{Successes and failures.} A typical correct answer from M2:
+\begin{Verbatim}[fontsize=\footnotesize,frame=single,framesep=2mm]
+66 * 78 - 26 = (66 * 70) + (66 * 8) - 26
+= 4620 + 528 - 26
+= 5148 - 26
+= 5122
+FINAL: 5122
+\end{Verbatim}
+The model writes the split on one line rather than one operation per line as the example does, but it splits on 93\% of
+$a \times b - c$ questions. On the other types it answers in one or two lines (\texttt{86 + 5 * 7 = 86 + 35 = 121}). M2
+and M3 each get 6 of the 600 unseen questions wrong, all of type $a \times b - c$; three of the questions are the same.
+All 12 completions use the split. In 10 of them the partial products are right and the error is in the final addition or
+subtraction, for example \texttt{7566 - 68 = 7508} (should be 7498) and \texttt{1890 + 27 = 2017} (should be 1917). The
+other 2 are wrong partial products (\texttt{77 * 9 = 703}, \texttt{37 * 80 = 3080}). All but the last are off by exactly
+10 or 100.
+
+\paragraph{Choosing the final pair.} The public leaderboard has 180 questions, so one question moves a score by 0.56
+points, and our five best submissions are within one question of each other there. We chose by the 600 unseen
+questions instead. M2 and M3 tie at 594, and each gets 3 questions right that the other gets wrong, so the
+expected better-of-two private score is highest for this pair (99.19\% in our bootstrap
+estimate, against 99.09\% for the next pair).
+
+\paragraph{Reproducibility.} The repository contains the code each session ran, the executed Kaggle notebook of every
+session, the job scripts and logs of all 39 runs, the per-question predictions of all 190 evaluations, the final
+adapters and their ancestors, the submission files, and \texttt{predict.py}, the exact inference script. The notebook
+\texttt{results.ipynb} prints the parameter counts from the adapter files, every table and figure in this report, and,
+on a GPU, re-runs \texttt{predict.py} from the saved adapters and compares the output to the submitted files. Inference
+uses the model's built-in generation settings, which include a repetition penalty of 1.1 \citep{keskar2019ctrl}, for
+every model including the supplied baseline. Turning the penalty off left M1's completions unchanged, word for word, on
+all 600 unseen questions. GPU training is not bit-for-bit deterministic, so retraining lands near our numbers rather than
+on them.
+
+\section{Lessons and limitations}
+\begin{itemize}
+  \item \textbf{With GRPO, the prompt decides what the model can discover.} GRPO only reinforces behavior the model already
+  samples. A worked example made the right method likely enough to be found; a bonus for a behavior the model never
+  produces does nothing.
+  \item \textbf{Shaping rewards need to be paid before the behavior is complete.} Gating the bonus on a parseable answer
+  cut it off exactly when it was needed.
+  \item \textbf{Look at what the model outputs, not only the reward.} A flat reward of 0.1 in session 2 looked like slow
+  progress; the completions showed a collapse.
+  \item \textbf{Measure how much signal is left.} The share of groups with zero reward variance told us when more
+  training of the same kind would stop helping.
+  \item \textbf{Limitations.} Most configurations ran with one seed, and seed 1 shows that whether splitting emerges is
+  partly luck. Our last improvements are within the noise of a 600-question count, and we chose checkpoints on the same
+  questions, so our unseen-question scores are slightly optimistic. We did not try supervised fine-tuning, which would
+  have been a direct way to teach the split format.
+\end{itemize}
+
+\paragraph{Contributions.} Both authors contributed equally to this project. Uvindu wrote the training and evaluation
+pipeline, the prompts and the split reward, and ran sessions 1 to 5 (the worked-example prompt, the gated and ungated
+bonus, the hold-out set, the seed runs) and the final session, the pair selection and the repository. Michael ran the
+continuation experiments that produced M1, the pass-rate filtering behind M2, the temperature study behind M3, and the
+small-step prompt p3.
+
+\paragraph{Acknowledgements.} We used the course's starter kit unchanged: its parser, reward, starter prompt and
+\texttt{baseline.py}. The rest of the code is ours.
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\end{document}

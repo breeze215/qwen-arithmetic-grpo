@@ -18,8 +18,8 @@ We used no SFT warm start, so there is no SFT-only result to report.
 | supplied GRPO baseline | `baseline.py`, 150 steps | 540,672 | 47.0% | | | |
 
 Both final models get 594 of the 600 questions no run of theirs trained on (validation plus `holdout.csv`). Each has 6
-mistakes left, all on `a * b - c` questions, and all but one are off by exactly 10 or 100: a carry or borrow slip in the
-final 4-digit addition or subtraction. All 39 training runs, including the ones that failed, are in
+mistakes left, all on `a * b - c` questions, and 11 of the 12 are off by exactly 10 or 100. In 10 of them the model splits
+correctly and then drops a carry or borrow in the final addition or subtraction; the other 2 are wrong partial products. All 39 training runs, including the ones that failed, are in
 [`results/runs.csv`](results/runs.csv) and in the report.
 
 **What made the difference:**
