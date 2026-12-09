@@ -1,0 +1,14 @@
+{
+  "n": 300,
+  "invalid": 0,
+  "hit_token_limit": 0,
+  "mean_tokens": 24.066666666666666,
+  "seconds": 29.490047544999925,
+  "prompt": "p1",
+  "max_new": 128,
+  "adapter": "runs/v1_attn/checkpoint-200",
+  "acc_all": 0.93,
+  "acc_easy": 1.0,
+  "acc_medium": 0.97,
+  "acc_hard": 0.82
+}

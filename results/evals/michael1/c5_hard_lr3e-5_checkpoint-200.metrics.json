@@ -1,0 +1,23 @@
+{
+  "n": 300,
+  "invalid": 1,
+  "hit_token_limit": 1,
+  "mean_tokens": 32.82333333333333,
+  "seconds": 42.35036261099958,
+  "prompt": "p2",
+  "max_new": 128,
+  "adapter": "runs/c5_hard_lr3e-5/checkpoint-200",
+  "most_common_answer": 110,
+  "most_common_answer_frac": 0.02,
+  "split_rate_mulsub": 0.94,
+  "acc_all": 0.9766666666666667,
+  "acc_easy": 0.98,
+  "acc_medium": 1.0,
+  "acc_hard": 0.95,
+  "acc_add": 0.96,
+  "acc_sub": 1.0,
+  "acc_mul1": 1.0,
+  "acc_addmul": 1.0,
+  "acc_submul": 0.98,
+  "acc_mulsub": 0.92
+}

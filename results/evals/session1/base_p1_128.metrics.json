@@ -1,0 +1,14 @@
+{
+  "n": 300,
+  "invalid": 299,
+  "hit_token_limit": 217,
+  "mean_tokens": 121.81333333333333,
+  "seconds": 68.103745215,
+  "prompt": "p1",
+  "max_new": 128,
+  "adapter": null,
+  "acc_all": 0.0,
+  "acc_easy": 0.0,
+  "acc_medium": 0.0,
+  "acc_hard": 0.0
+}

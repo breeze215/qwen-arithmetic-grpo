@@ -1,0 +1,23 @@
+{
+  "n": 300,
+  "invalid": 0,
+  "hit_token_limit": 0,
+  "mean_tokens": 24.236666666666668,
+  "seconds": 30.525940986000023,
+  "prompt": "p2",
+  "max_new": 128,
+  "adapter": "runs/s4_ungated_t12/adapter",
+  "most_common_answer": 90,
+  "most_common_answer_frac": 0.016666666666666666,
+  "split_rate_mulsub": 0.0,
+  "acc_all": 0.9266666666666666,
+  "acc_easy": 1.0,
+  "acc_medium": 0.98,
+  "acc_hard": 0.8,
+  "acc_add": 1.0,
+  "acc_sub": 1.0,
+  "acc_mul1": 0.96,
+  "acc_addmul": 1.0,
+  "acc_submul": 1.0,
+  "acc_mulsub": 0.6
+}

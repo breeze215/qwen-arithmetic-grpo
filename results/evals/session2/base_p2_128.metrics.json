@@ -1,0 +1,21 @@
+{
+  "n": 300,
+  "invalid": 300,
+  "hit_token_limit": 70,
+  "mean_tokens": 112.56333333333333,
+  "seconds": 72.233192782,
+  "prompt": "p2",
+  "max_new": 128,
+  "adapter": null,
+  "split_rate_mulsub": 0.0,
+  "acc_all": 0.0,
+  "acc_easy": 0.0,
+  "acc_medium": 0.0,
+  "acc_hard": 0.0,
+  "acc_add": 0.0,
+  "acc_sub": 0.0,
+  "acc_mul1": 0.0,
+  "acc_addmul": 0.0,
+  "acc_submul": 0.0,
+  "acc_mulsub": 0.0
+}

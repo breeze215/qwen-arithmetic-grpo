@@ -1,0 +1,13 @@
+variable,A,A score,B,B score,unit,A split rate,B split rate
+Prompt,starter prompt p0,0.54,worked-example prompt p1,0.9433,val acc,0.0,0.02
+LoRA placement (lr 1e-4),"r1 on all 7 linear layers (549,888)",0.8633,"r7 on q,k,v,o (946,176)",0.9367,val acc,0.06,0.04
+Learning rate (p1),1e-4,0.9367,3e-5,0.9433,val acc,0.04,0.02
+Split bonus,none,558.0,gated (only parseable answers),558.0,of 600,0.0,0.0
+Split bonus,gated,558.0,ungated,587.0,of 600,0.0,0.94
+"Sampling temperature (ungated, from scratch)",1.2,559.0,1.0,587.0,of 600,0.02,0.94
+"Group size (stage 2, no split)",8 x 4 prompts,0.94,16 x 2 prompts,0.9533,val acc,0.0,0.0
+Continuation data (from submission4),"uniform, lr 1e-5",591.0,"reweighted to a*b-c, lr 1e-5",592.0,of 600,0.94,0.94
+Continuation lr (reweighted),3e-5,589.0,1e-5,592.0,of 600,0.94,0.94
+Pass-rate filtering (from M1),all training questions,592.0,two rounds of filtering,594.0,of 600,0.9299999999999999,0.9299999999999999
+Training temperature (from M1),1.0 (all questions),592.0,1.3,594.0,of 600,0.9299999999999999,0.94
+Small-step bonus (from M2),"none (a*b-c only, G16)",593.0,"ungated, prompt p3",594.0,of 600,0.94,0.94
