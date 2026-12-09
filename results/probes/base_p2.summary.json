@@ -1,0 +1,15 @@
+{
+  "n_samples": 800,
+  "n_questions": 100,
+  "k": 8,
+  "temp": 1.0,
+  "prompt": "p2",
+  "adapter": null,
+  "valid_rate": 0.02875,
+  "correct_rate": 0.0025,
+  "split_rate": 0.04,
+  "split_and_valid_rate": 0.00125,
+  "split_and_correct_rate": 0.0,
+  "questions_with_a_correct_split": 0,
+  "questions_with_any_split": 28
+}

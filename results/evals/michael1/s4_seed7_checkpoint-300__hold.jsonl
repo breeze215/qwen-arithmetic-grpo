@@ -1,0 +1,300 @@
+{"id": "train_0000", "expression": "33 * 50 - 83", "difficulty": "hard", "completion": "33 * 50 - 83 = (33 * 50) - 83\n= 1650 - 83\n= 1567\nFINAL: 1567", "prediction": 1567, "tokens": 50, "target": 1567}
+{"id": "train_0002", "expression": "66 - 41", "difficulty": "easy", "completion": "66 - 41 = 25\nFINAL: 25", "prediction": 25, "tokens": 17, "target": 25}
+{"id": "train_0003", "expression": "69 + 92", "difficulty": "easy", "completion": "69 + 92 = 161\nFINAL: 161", "prediction": 161, "tokens": 19, "target": 161}
+{"id": "train_0004", "expression": "40 - 36", "difficulty": "easy", "completion": "40 - 36 = 4\nFINAL: 4", "prediction": 4, "tokens": 15, "target": 4}
+{"id": "train_0026", "expression": "(45 - 13) * 7", "difficulty": "hard", "completion": "(45 - 13) * 7 = 32 * 7 = 224\nFINAL: 224", "prediction": 224, "tokens": 31, "target": 224}
+{"id": "train_0028", "expression": "30 + 48", "difficulty": "easy", "completion": "30 + 48 = 78\nFINAL: 78", "prediction": 78, "tokens": 17, "target": 78}
+{"id": "train_0031", "expression": "91 - 83", "difficulty": "easy", "completion": "91 - 83 = 8\nFINAL: 8", "prediction": 8, "tokens": 15, "target": 8}
+{"id": "train_0045", "expression": "55 - 38", "difficulty": "easy", "completion": "55 - 38 = 17\nFINAL: 17", "prediction": 17, "tokens": 17, "target": 17}
+{"id": "train_0055", "expression": "26 * 86 - 32", "difficulty": "hard", "completion": "26 * 86 - 32 = (26 * 80) + (26 * 6) - 32\n= 2080 + 156 - 32\n= 2236 - 32\n= 2104\nFINAL: 2104", "prediction": 2104, "tokens": 74, "target": 2204}
+{"id": "train_0065", "expression": "65 - 52", "difficulty": "easy", "completion": "65 - 52 = 13\nFINAL: 13", "prediction": 13, "tokens": 17, "target": 13}
+{"id": "train_0075", "expression": "49 * 3", "difficulty": "medium", "completion": "49 * 3 = 147\nFINAL: 147", "prediction": 147, "tokens": 18, "target": 147}
+{"id": "train_0089", "expression": "34 + 4 * 6", "difficulty": "medium", "completion": "34 + 4 * 6 = 34 + 24 = 58\nFINAL: 58", "prediction": 58, "tokens": 27, "target": 58}
+{"id": "train_0091", "expression": "32 * 6", "difficulty": "medium", "completion": "32 * 6 = 192\nFINAL: 192", "prediction": 192, "tokens": 18, "target": 192}
+{"id": "train_0092", "expression": "28 + 36", "difficulty": "easy", "completion": "28 + 36 = 64\nFINAL: 64", "prediction": 64, "tokens": 17, "target": 64}
+{"id": "train_0096", "expression": "86 * 8", "difficulty": "medium", "completion": "86 * 8 = 688\nFINAL: 688", "prediction": 688, "tokens": 18, "target": 688}
+{"id": "train_0103", "expression": "97 + 3 * 8", "difficulty": "medium", "completion": "97 + 3 * 8 = 97 + 24 = 121\nFINAL: 121", "prediction": 121, "tokens": 29, "target": 121}
+{"id": "train_0107", "expression": "86 - 71", "difficulty": "easy", "completion": "86 - 71 = 15\nFINAL: 15", "prediction": 15, "tokens": 17, "target": 15}
+{"id": "train_0110", "expression": "56 - 17", "difficulty": "easy", "completion": "56 - 17 = 39\nFINAL: 39", "prediction": 39, "tokens": 17, "target": 39}
+{"id": "train_0115", "expression": "(70 - 45) * 9", "difficulty": "hard", "completion": "(70 - 45) * 9 = 25 * 9 = 225\nFINAL: 225", "prediction": 225, "tokens": 31, "target": 225}
+{"id": "train_0124", "expression": "51 * 2", "difficulty": "medium", "completion": "51 * 2 = 102\nFINAL: 102", "prediction": 102, "tokens": 18, "target": 102}
+{"id": "train_0126", "expression": "85 - 14", "difficulty": "easy", "completion": "85 - 14 = 71\nFINAL: 71", "prediction": 71, "tokens": 17, "target": 71}
+{"id": "train_0127", "expression": "29 * 4", "difficulty": "medium", "completion": "29 * 4 = 116\nFINAL: 116", "prediction": 116, "tokens": 18, "target": 116}
+{"id": "train_0133", "expression": "(69 - 44) * 9", "difficulty": "hard", "completion": "(69 - 44) * 9 = 25 * 9 = 225\nFINAL: 225", "prediction": 225, "tokens": 31, "target": 225}
+{"id": "train_0135", "expression": "66 * 6", "difficulty": "medium", "completion": "66 * 6 = 404\nFINAL: 404", "prediction": 404, "tokens": 18, "target": 396}
+{"id": "train_0147", "expression": "85 * 85 - 63", "difficulty": "hard", "completion": "85 * 85 - 63 = (85 * 80) + (85 * 5) - 63\n= 6800 + 425 - 63\n= 7225 - 63\n= 7162\nFINAL: 7162", "prediction": 7162, "tokens": 74, "target": 7162}
+{"id": "train_0149", "expression": "94 - 14", "difficulty": "easy", "completion": "94 - 14 = 80\nFINAL: 80", "prediction": 80, "tokens": 17, "target": 80}
+{"id": "train_0152", "expression": "39 + 91", "difficulty": "easy", "completion": "39 + 91 = 130\nFINAL: 130", "prediction": 130, "tokens": 19, "target": 130}
+{"id": "train_0155", "expression": "88 + 96", "difficulty": "easy", "completion": "88 + 96 = 184\nFINAL: 184", "prediction": 184, "tokens": 19, "target": 184}
+{"id": "train_0157", "expression": "(95 - 58) * 2", "difficulty": "hard", "completion": "(95 - 58) * 2 = 37 * 2 = 74\nFINAL: 74", "prediction": 74, "tokens": 29, "target": 74}
+{"id": "train_0178", "expression": "22 * 6", "difficulty": "medium", "completion": "22 * 6 = 132\nFINAL: 132", "prediction": 132, "tokens": 18, "target": 132}
+{"id": "train_0184", "expression": "36 + 59", "difficulty": "easy", "completion": "36 + 59 = 95\nFINAL: 95", "prediction": 95, "tokens": 17, "target": 95}
+{"id": "train_0197", "expression": "15 * 72 - 74", "difficulty": "hard", "completion": "15 * 72 - 74 = (15 * 70) + (15 * 2) - 74\n= 1050 + 30 - 74\n= 1080 - 74\n= 1006\nFINAL: 1006", "prediction": 1006, "tokens": 73, "target": 1006}
+{"id": "train_0201", "expression": "75 * 6", "difficulty": "medium", "completion": "75 * 6 = 450\nFINAL: 450", "prediction": 450, "tokens": 18, "target": 450}
+{"id": "train_0213", "expression": "85 * 4", "difficulty": "medium", "completion": "85 * 4 = 340\nFINAL: 340", "prediction": 340, "tokens": 18, "target": 340}
+{"id": "train_0217", "expression": "82 + 5 * 6", "difficulty": "medium", "completion": "82 + 5 * 6 = 82 + 30 = 112\nFINAL: 112", "prediction": 112, "tokens": 29, "target": 112}
+{"id": "train_0219", "expression": "21 * 34 - 67", "difficulty": "hard", "completion": "21 * 34 - 67 = (21 * 30) + (21 * 4) - 67\n= 630 + 84 - 67\n= 714 - 67\n= 647\nFINAL: 647", "prediction": 647, "tokens": 69, "target": 647}
+{"id": "train_0223", "expression": "56 * 5", "difficulty": "medium", "completion": "56 * 5 = 280\nFINAL: 280", "prediction": 280, "tokens": 18, "target": 280}
+{"id": "train_0232", "expression": "63 * 71 - 56", "difficulty": "hard", "completion": "63 * 71 - 56 = (63 * 70) + (63 * 1) - 56\n= 4410 + 63 - 56\n= 4473 - 56\n= 4417\nFINAL: 4417", "prediction": 4417, "tokens": 73, "target": 4417}
+{"id": "train_0237", "expression": "94 - 35", "difficulty": "easy", "completion": "94 - 35 = 59\nFINAL: 59", "prediction": 59, "tokens": 17, "target": 59}
+{"id": "train_0240", "expression": "90 - 74", "difficulty": "easy", "completion": "90 - 74 = 16\nFINAL: 16", "prediction": 16, "tokens": 17, "target": 16}
+{"id": "train_0244", "expression": "(64 - 63) * 6", "difficulty": "hard", "completion": "(64 - 63) * 6 = 1 * 6 = 6\nFINAL: 6", "prediction": 6, "tokens": 26, "target": 6}
+{"id": "train_0248", "expression": "34 + 69", "difficulty": "easy", "completion": "34 + 69 = 103\nFINAL: 103", "prediction": 103, "tokens": 19, "target": 103}
+{"id": "train_0249", "expression": "16 + 99", "difficulty": "easy", "completion": "16 + 99 = 115\nFINAL: 115", "prediction": 115, "tokens": 19, "target": 115}
+{"id": "train_0254", "expression": "42 + 90", "difficulty": "easy", "completion": "42 + 90 = 132\nFINAL: 132", "prediction": 132, "tokens": 19, "target": 132}
+{"id": "train_0255", "expression": "74 + 4 * 6", "difficulty": "medium", "completion": "74 + 4 * 6 = 74 + 24 = 98\nFINAL: 98", "prediction": 98, "tokens": 27, "target": 98}
+{"id": "train_0256", "expression": "17 + 85", "difficulty": "easy", "completion": "17 + 85 = 102\nFINAL: 102", "prediction": 102, "tokens": 19, "target": 102}
+{"id": "train_0258", "expression": "96 + 3 * 5", "difficulty": "medium", "completion": "96 + 3 * 5 = 96 + 15 = 111\nFINAL: 111", "prediction": 111, "tokens": 29, "target": 111}
+{"id": "train_0266", "expression": "19 - 16", "difficulty": "easy", "completion": "19 - 16 = 3\nFINAL: 3", "prediction": 3, "tokens": 15, "target": 3}
+{"id": "train_0270", "expression": "59 * 62 - 12", "difficulty": "hard", "completion": "59 * 62 - 12 = (59 * 60) + (59 * 2) - 12\n= 3540 + 118 - 12\n= 3658 - 12\n= 3646\nFINAL: 3646", "prediction": 3646, "tokens": 74, "target": 3646}
+{"id": "train_0272", "expression": "81 - 20", "difficulty": "easy", "completion": "81 - 20 = 61\nFINAL: 61", "prediction": 61, "tokens": 17, "target": 61}
+{"id": "train_0273", "expression": "78 * 81 - 49", "difficulty": "hard", "completion": "78 * 81 - 49 = (78 * 80) + (78 * 1) - 49\n= 6240 + 78 - 49\n= 6318 - 49\n= 6269\nFINAL: 6269", "prediction": 6269, "tokens": 73, "target": 6269}
+{"id": "train_0283", "expression": "44 * 3", "difficulty": "medium", "completion": "44 * 3 = 132\nFINAL: 132", "prediction": 132, "tokens": 18, "target": 132}
+{"id": "train_0284", "expression": "19 + 2 * 3", "difficulty": "medium", "completion": "19 + 2 * 3 = 19 + 6 = 25\nFINAL: 25", "prediction": 25, "tokens": 26, "target": 25}
+{"id": "train_0296", "expression": "92 + 3 * 7", "difficulty": "medium", "completion": "92 + 3 * 7 = 92 + 21 = 113\nFINAL: 113", "prediction": 113, "tokens": 29, "target": 113}
+{"id": "train_0301", "expression": "34 - 13", "difficulty": "easy", "completion": "34 - 13 = 21\nFINAL: 21", "prediction": 21, "tokens": 17, "target": 21}
+{"id": "train_0303", "expression": "26 * 7", "difficulty": "medium", "completion": "26 * 7 = 182\nFINAL: 182", "prediction": 182, "tokens": 18, "target": 182}
+{"id": "train_0308", "expression": "69 - 63", "difficulty": "easy", "completion": "69 - 63 = 6\n\nFINAL: 6", "prediction": 6, "tokens": 15, "target": 6}
+{"id": "train_0314", "expression": "49 - 29", "difficulty": "easy", "completion": "49 - 29 = 20\nFINAL: 20", "prediction": 20, "tokens": 17, "target": 20}
+{"id": "train_0336", "expression": "(77 - 30) * 2", "difficulty": "hard", "completion": "(77 - 30) * 2 = 47 * 2 = 94\nFINAL: 94", "prediction": 94, "tokens": 29, "target": 94}
+{"id": "train_0341", "expression": "59 * 4", "difficulty": "medium", "completion": "59 * 4 = 236\nFINAL: 236", "prediction": 236, "tokens": 18, "target": 236}
+{"id": "train_0344", "expression": "50 + 4 * 9", "difficulty": "medium", "completion": "50 + 4 * 9 = 50 + 36 = 86\nFINAL: 86", "prediction": 86, "tokens": 27, "target": 86}
+{"id": "train_0347", "expression": "10 * 8", "difficulty": "medium", "completion": "10 * 8 = 80\nFINAL: 80", "prediction": 80, "tokens": 16, "target": 80}
+{"id": "train_0355", "expression": "27 * 2", "difficulty": "medium", "completion": "27 * 2 = 54\nFINAL: 54", "prediction": 54, "tokens": 16, "target": 54}
+{"id": "train_0357", "expression": "72 - 47", "difficulty": "easy", "completion": "72 - 47 = 25\nFINAL: 25", "prediction": 25, "tokens": 17, "target": 25}
+{"id": "train_0372", "expression": "61 + 7 * 7", "difficulty": "medium", "completion": "61 + 7 * 7 = 61 + 49 = 110\nFINAL: 110", "prediction": 110, "tokens": 29, "target": 110}
+{"id": "train_0374", "expression": "50 - 30", "difficulty": "easy", "completion": "50 - 30 = 20\nFINAL: 20", "prediction": 20, "tokens": 17, "target": 20}
+{"id": "train_0375", "expression": "(62 - 17) * 5", "difficulty": "hard", "completion": "(62 - 17) * 5 = 45 * 5 = 225\nFINAL: 225", "prediction": 225, "tokens": 31, "target": 225}
+{"id": "train_0385", "expression": "19 * 82 - 76", "difficulty": "hard", "completion": "19 * 82 - 76 = (19 * 80) + (19 * 2) - 76\n= 1520 + 38 - 76\n= 1558 - 76\n= 1482\nFINAL: 1482", "prediction": 1482, "tokens": 73, "target": 1482}
+{"id": "train_0386", "expression": "16 + 19", "difficulty": "easy", "completion": "16 + 19 = 35\nFINAL: 35", "prediction": 35, "tokens": 17, "target": 35}
+{"id": "train_0395", "expression": "15 + 21", "difficulty": "easy", "completion": "15 + 21 = 36\nFINAL: 36", "prediction": 36, "tokens": 17, "target": 36}
+{"id": "train_0406", "expression": "87 * 88 - 38", "difficulty": "hard", "completion": "87 * 88 - 38 = (87 * 80) + (87 * 8) - 38\n= 7060 + 696 - 38\n= 7756 - 38\n= 7718\nFINAL: 7718", "prediction": 7718, "tokens": 74, "target": 7618}
+{"id": "train_0408", "expression": "22 * 80 - 29", "difficulty": "hard", "completion": "22 * 80 - 29 = (22 * 80) - 29\n= 1760 - 29\n= 1731\nFINAL: 1731", "prediction": 1731, "tokens": 50, "target": 1731}
+{"id": "train_0409", "expression": "21 + 3 * 5", "difficulty": "medium", "completion": "21 + 3 * 5 = 21 + 15 = 36\nFINAL: 36", "prediction": 36, "tokens": 27, "target": 36}
+{"id": "train_0413", "expression": "15 * 5", "difficulty": "medium", "completion": "15 * 5 = 75\nFINAL: 75", "prediction": 75, "tokens": 16, "target": 75}
+{"id": "train_0416", "expression": "64 + 65", "difficulty": "easy", "completion": "64 + 65 = 129\nFINAL: 129", "prediction": 129, "tokens": 19, "target": 129}
+{"id": "train_0424", "expression": "(96 - 89) * 7", "difficulty": "hard", "completion": "(96 - 89) * 7 = 7 * 7 = 49\nFINAL: 49", "prediction": 49, "tokens": 28, "target": 49}
+{"id": "train_0433", "expression": "(72 - 26) * 7", "difficulty": "hard", "completion": "(72 - 26) * 7 = 46 * 7 = 322\nFINAL: 322", "prediction": 322, "tokens": 31, "target": 322}
+{"id": "train_0437", "expression": "98 + 4 * 8", "difficulty": "medium", "completion": "98 + 4 * 8 = 98 + 32 = 130\nFINAL: 130", "prediction": 130, "tokens": 29, "target": 130}
+{"id": "train_0443", "expression": "47 - 23", "difficulty": "easy", "completion": "47 - 23 = 24\nFINAL: 24", "prediction": 24, "tokens": 17, "target": 24}
+{"id": "train_0474", "expression": "(72 - 72) * 3", "difficulty": "hard", "completion": "(72 - 72) * 3 = 0 * 3 = 0\nFINAL: 0", "prediction": 0, "tokens": 26, "target": 0}
+{"id": "train_0477", "expression": "77 * 88 - 90", "difficulty": "hard", "completion": "77 * 88 - 90 = (77 * 80) + (77 * 8) - 90\n= 6160 + 616 - 90\n= 6776 - 90\n= 6686\nFINAL: 6686", "prediction": 6686, "tokens": 74, "target": 6686}
+{"id": "train_0483", "expression": "58 * 96 - 36", "difficulty": "hard", "completion": "58 * 96 - 36 = (58 * 90) + (58 * 6) - 36\n= 5220 + 348 - 36\n= 5568 - 36\n= 5532\nFINAL: 5532", "prediction": 5532, "tokens": 74, "target": 5532}
+{"id": "train_0484", "expression": "81 + 4 * 8", "difficulty": "medium", "completion": "81 + 4 * 8 = 81 + 32 = 113\nFINAL: 113", "prediction": 113, "tokens": 29, "target": 113}
+{"id": "train_0485", "expression": "91 * 9", "difficulty": "medium", "completion": "91 * 9 = 819\nFINAL: 819", "prediction": 819, "tokens": 18, "target": 819}
+{"id": "train_0490", "expression": "12 * 29 - 73", "difficulty": "hard", "completion": "12 * 29 - 73 = (12 * 20) + (12 * 9) - 73\n= 240 + 108 - 73\n= 348 - 73\n= 275\nFINAL: 275", "prediction": 275, "tokens": 70, "target": 275}
+{"id": "train_0492", "expression": "20 * 4", "difficulty": "medium", "completion": "20 * 4 = 80\nFINAL: 80", "prediction": 80, "tokens": 16, "target": 80}
+{"id": "train_0497", "expression": "(50 - 44) * 7", "difficulty": "hard", "completion": "(50 - 44) * 7 = 6 * 7 = 42\nFINAL: 42", "prediction": 42, "tokens": 28, "target": 42}
+{"id": "train_0510", "expression": "12 * 3", "difficulty": "medium", "completion": "12 * 3 = 36\nFINAL: 36", "prediction": 36, "tokens": 16, "target": 36}
+{"id": "train_0519", "expression": "(83 - 75) * 2", "difficulty": "hard", "completion": "(83 - 75) * 2 = 8 * 2 = 16\nFINAL: 16", "prediction": 16, "tokens": 28, "target": 16}
+{"id": "train_0520", "expression": "89 * 3", "difficulty": "medium", "completion": "89 * 3 = 267\nFINAL: 267", "prediction": 267, "tokens": 18, "target": 267}
+{"id": "train_0521", "expression": "71 * 99 - 36", "difficulty": "hard", "completion": "71 * 99 - 36 = (71 * 90) + (71 * 9)\n= 6390 + 639\n= 7029\nFINAL: 7029", "prediction": 7029, "tokens": 54, "target": 6993}
+{"id": "train_0522", "expression": "71 - 32", "difficulty": "easy", "completion": "71 - 32 = 39\nFINAL: 39", "prediction": 39, "tokens": 17, "target": 39}
+{"id": "train_0526", "expression": "(87 - 32) * 4", "difficulty": "hard", "completion": "(87 - 32) * 4 = 55 * 4 = 220\nFINAL: 220", "prediction": 220, "tokens": 31, "target": 220}
+{"id": "train_0528", "expression": "44 * 86 - 89", "difficulty": "hard", "completion": "44 * 86 - 89 = (44 * 80) + (44 * 6) - 89\n= 3520 + 264 - 89\n= 3784 - 89\n= 3695\nFINAL: 3695", "prediction": 3695, "tokens": 74, "target": 3695}
+{"id": "train_0532", "expression": "29 - 22", "difficulty": "easy", "completion": "29 - 22 = 7\nFINAL: 7", "prediction": 7, "tokens": 15, "target": 7}
+{"id": "train_0540", "expression": "27 - 22", "difficulty": "easy", "completion": "27 - 22 = 5\nFINAL: 5", "prediction": 5, "tokens": 15, "target": 5}
+{"id": "train_0548", "expression": "95 * 9", "difficulty": "medium", "completion": "95 * 9 = 855\nFINAL: 855", "prediction": 855, "tokens": 18, "target": 855}
+{"id": "train_0550", "expression": "(99 - 28) * 4", "difficulty": "hard", "completion": "(99 - 28) * 4 = 71 * 4 = 284\nFINAL: 284", "prediction": 284, "tokens": 31, "target": 284}
+{"id": "train_0551", "expression": "70 * 2", "difficulty": "medium", "completion": "70 * 2 = 140\nFINAL: 140", "prediction": 140, "tokens": 18, "target": 140}
+{"id": "train_0552", "expression": "22 + 54", "difficulty": "easy", "completion": "22 + 54 = 76\nFINAL: 76", "prediction": 76, "tokens": 17, "target": 76}
+{"id": "train_0558", "expression": "34 * 79 - 47", "difficulty": "hard", "completion": "34 * 79 - 47 = (34 * 70) + (34 * 9) - 47\n= 2460 + 306 - 47\n= 2766 - 47\n= 2729\nFINAL: 2729", "prediction": 2729, "tokens": 74, "target": 2639}
+{"id": "train_0566", "expression": "67 * 5", "difficulty": "medium", "completion": "67 * 5 = 335\nFINAL: 335", "prediction": 335, "tokens": 18, "target": 335}
+{"id": "train_0570", "expression": "89 - 76", "difficulty": "easy", "completion": "89 - 76 = 13\nFINAL: 13", "prediction": 13, "tokens": 17, "target": 13}
+{"id": "train_0583", "expression": "(67 - 33) * 7", "difficulty": "hard", "completion": "(67 - 33) * 7 = 34 * 7 = 238\nFINAL: 238", "prediction": 238, "tokens": 31, "target": 238}
+{"id": "train_0599", "expression": "55 + 74", "difficulty": "easy", "completion": "55 + 74 = 139\nFINAL: 139", "prediction": 139, "tokens": 19, "target": 129}
+{"id": "train_0600", "expression": "57 * 8", "difficulty": "medium", "completion": "57 * 8 = 456\nFINAL: 456", "prediction": 456, "tokens": 18, "target": 456}
+{"id": "train_0601", "expression": "99 + 2 * 8", "difficulty": "medium", "completion": "99 + 2 * 8 = 99 + 16 = 115\nFINAL: 115", "prediction": 115, "tokens": 29, "target": 115}
+{"id": "train_0604", "expression": "82 - 63", "difficulty": "easy", "completion": "82 - 63 = 19\nFINAL: 19", "prediction": 19, "tokens": 17, "target": 19}
+{"id": "train_0606", "expression": "19 + 3 * 4", "difficulty": "medium", "completion": "19 + 3 * 4 = 19 + 12 = 31\nFINAL: 31", "prediction": 31, "tokens": 27, "target": 31}
+{"id": "train_0609", "expression": "58 * 84 - 23", "difficulty": "hard", "completion": "58 * 84 - 23 = (58 * 80) + (58 * 4) - 23\n= 4640 + 232 - 23\n= 4872 - 23\n= 4859\nFINAL: 4859", "prediction": 4859, "tokens": 74, "target": 4849}
+{"id": "train_0617", "expression": "75 + 4 * 7", "difficulty": "medium", "completion": "75 + 4 * 7 = 75 + 28 = 103\nFINAL: 103", "prediction": 103, "tokens": 29, "target": 103}
+{"id": "train_0634", "expression": "80 - 55", "difficulty": "easy", "completion": "80 - 55 = 25\nFINAL: 25", "prediction": 25, "tokens": 17, "target": 25}
+{"id": "train_0635", "expression": "60 * 74 - 82", "difficulty": "hard", "completion": "60 * 74 - 82 = (60 * 70) + (60 * 4) - 82\n= 4200 + 240 - 82\n= 4440 - 82\n= 4358\nFINAL: 4358", "prediction": 4358, "tokens": 74, "target": 4358}
+{"id": "train_0643", "expression": "11 * 2", "difficulty": "medium", "completion": "11 * 2 = 22\nFINAL: 22", "prediction": 22, "tokens": 16, "target": 22}
+{"id": "train_0649", "expression": "(95 - 21) * 9", "difficulty": "hard", "completion": "(95 - 21) * 9 = 74 * 9 = 666\nFINAL: 666", "prediction": 666, "tokens": 31, "target": 666}
+{"id": "train_0660", "expression": "61 * 7", "difficulty": "medium", "completion": "61 * 7 = 427\nFINAL: 427", "prediction": 427, "tokens": 18, "target": 427}
+{"id": "train_0662", "expression": "25 * 5", "difficulty": "medium", "completion": "25 * 5 = 125\nFINAL: 125", "prediction": 125, "tokens": 18, "target": 125}
+{"id": "train_0669", "expression": "38 + 63", "difficulty": "easy", "completion": "38 + 63 = 101\nFINAL: 101", "prediction": 101, "tokens": 19, "target": 101}
+{"id": "train_0673", "expression": "26 + 3 * 8", "difficulty": "medium", "completion": "26 + 3 * 8 = 26 + 24 = 50\nFINAL: 50", "prediction": 50, "tokens": 27, "target": 50}
+{"id": "train_0695", "expression": "56 + 97", "difficulty": "easy", "completion": "56 + 97 = 153\nFINAL: 153", "prediction": 153, "tokens": 19, "target": 153}
+{"id": "train_0703", "expression": "83 * 93 - 37", "difficulty": "hard", "completion": "83 * 93 - 37 = (83 * 90) + (83 * 3) - 37\n= 7470 + 249 - 37\n= 7719 - 37\n= 7682\nFINAL: 7682", "prediction": 7682, "tokens": 74, "target": 7682}
+{"id": "train_0710", "expression": "(56 - 24) * 5", "difficulty": "hard", "completion": "(56 - 24) * 5 = 32 * 5 = 160\nFINAL: 160", "prediction": 160, "tokens": 31, "target": 160}
+{"id": "train_0717", "expression": "25 + 6 * 7", "difficulty": "medium", "completion": "25 + 6 * 7 = 25 + 42 = 67\nFINAL: 67", "prediction": 67, "tokens": 27, "target": 67}
+{"id": "train_0742", "expression": "13 + 82", "difficulty": "easy", "completion": "13 + 82 = 95\nFINAL: 95", "prediction": 95, "tokens": 17, "target": 95}
+{"id": "train_0743", "expression": "70 - 58", "difficulty": "easy", "completion": "70 - 58 = 12\nFINAL: 12", "prediction": 12, "tokens": 17, "target": 12}
+{"id": "train_0749", "expression": "11 * 8", "difficulty": "medium", "completion": "11 * 8 = 88\nFINAL: 88", "prediction": 88, "tokens": 16, "target": 88}
+{"id": "train_0753", "expression": "35 - 16", "difficulty": "easy", "completion": "35 - 16 = 19\nFINAL: 19", "prediction": 19, "tokens": 17, "target": 19}
+{"id": "train_0761", "expression": "67 + 5 * 5", "difficulty": "medium", "completion": "67 + 5 * 5 = 67 + 25 = 92\nFINAL: 92", "prediction": 92, "tokens": 27, "target": 92}
+{"id": "train_0764", "expression": "39 + 45", "difficulty": "easy", "completion": "39 + 45 = 84\nFINAL: 84", "prediction": 84, "tokens": 17, "target": 84}
+{"id": "train_0768", "expression": "61 + 5 * 8", "difficulty": "medium", "completion": "61 + 5 * 8 = 61 + 40 = 101\nFINAL: 101", "prediction": 101, "tokens": 29, "target": 101}
+{"id": "train_0772", "expression": "62 * 4", "difficulty": "medium", "completion": "62 * 4 = 248\nFINAL: 248", "prediction": 248, "tokens": 18, "target": 248}
+{"id": "train_0780", "expression": "12 * 48 - 43", "difficulty": "hard", "completion": "12 * 48 - 43 = (12 * 40) + (12 * 8) - 43\n= 480 + 96 - 43\n= 576 - 43\n= 533\nFINAL: 533", "prediction": 533, "tokens": 69, "target": 533}
+{"id": "train_0786", "expression": "23 + 38", "difficulty": "easy", "completion": "23 + 38 = 61\nFINAL: 61", "prediction": 61, "tokens": 17, "target": 61}
+{"id": "train_0799", "expression": "20 + 22", "difficulty": "easy", "completion": "20 + 22 = 42\nFINAL: 42", "prediction": 42, "tokens": 17, "target": 42}
+{"id": "train_0802", "expression": "28 + 40", "difficulty": "easy", "completion": "28 + 40 = 68\nFINAL: 68", "prediction": 68, "tokens": 17, "target": 68}
+{"id": "train_0808", "expression": "(88 - 27) * 2", "difficulty": "hard", "completion": "(88 - 27) * 2 = 61 * 2 = 122\nFINAL: 122", "prediction": 122, "tokens": 31, "target": 122}
+{"id": "train_0812", "expression": "80 * 92 - 34", "difficulty": "hard", "completion": "80 * 92 - 34 = (80 * 90) + (80 * 2) - 34\n= 7200 + 160 - 34\n= 7360 - 34\n= 7326\nFINAL: 7326", "prediction": 7326, "tokens": 74, "target": 7326}
+{"id": "train_0820", "expression": "48 * 3", "difficulty": "medium", "completion": "48 * 3 = 144\nFINAL: 144", "prediction": 144, "tokens": 18, "target": 144}
+{"id": "train_0825", "expression": "47 - 40", "difficulty": "easy", "completion": "47 - 40 = 7\nFINAL: 7", "prediction": 7, "tokens": 15, "target": 7}
+{"id": "train_0826", "expression": "72 + 5 * 7", "difficulty": "medium", "completion": "72 + 5 * 7 = 72 + 35 = 107\nFINAL: 107", "prediction": 107, "tokens": 29, "target": 107}
+{"id": "train_0828", "expression": "31 * 68 - 35", "difficulty": "hard", "completion": "31 * 68 - 35 = (31 * 60) + (31 * 8) - 35\n= 1860 + 248 - 35\n= 2108 - 35\n= 2073\nFINAL: 2073", "prediction": 2073, "tokens": 74, "target": 2073}
+{"id": "train_0839", "expression": "78 - 14", "difficulty": "easy", "completion": "78 - 14 = 64\nFINAL: 64", "prediction": 64, "tokens": 17, "target": 64}
+{"id": "train_0846", "expression": "10 + 31", "difficulty": "easy", "completion": "10 + 31 = 41\nFINAL: 41", "prediction": 41, "tokens": 17, "target": 41}
+{"id": "train_0854", "expression": "62 - 22", "difficulty": "easy", "completion": "62 - 22 = 40\nFINAL: 40", "prediction": 40, "tokens": 17, "target": 40}
+{"id": "train_0876", "expression": "(62 - 18) * 6", "difficulty": "hard", "completion": "(62 - 18) * 6 = 44 * 6 = 264\nFINAL: 264", "prediction": 264, "tokens": 31, "target": 264}
+{"id": "train_0878", "expression": "94 + 2 * 3", "difficulty": "medium", "completion": "94 + 2 * 3 = 94 + 6 = 100\nFINAL: 100", "prediction": 100, "tokens": 28, "target": 100}
+{"id": "train_0879", "expression": "(98 - 17) * 4", "difficulty": "hard", "completion": "(98 - 17) * 4 = 81 * 4 = 324\nFINAL: 324", "prediction": 324, "tokens": 31, "target": 324}
+{"id": "train_0880", "expression": "46 + 5 * 7", "difficulty": "medium", "completion": "46 + 5 * 7 = 46 + 35 = 81\nFINAL: 81", "prediction": 81, "tokens": 27, "target": 81}
+{"id": "train_0885", "expression": "(62 - 28) * 7", "difficulty": "hard", "completion": "(62 - 28) * 7 = 34 * 7 = 238\nFINAL: 238", "prediction": 238, "tokens": 31, "target": 238}
+{"id": "train_0901", "expression": "77 * 89 - 49", "difficulty": "hard", "completion": "77 * 89 - 49 = (77 * 80) + (77 * 9) - 49\n= 6160 + 693 - 49\n= 6853 - 49\n= 6804\nFINAL: 6804", "prediction": 6804, "tokens": 74, "target": 6804}
+{"id": "train_0903", "expression": "(69 - 40) * 6", "difficulty": "hard", "completion": "(69 - 40) * 6 = 29 * 6 = 174\nFINAL: 174", "prediction": 174, "tokens": 31, "target": 174}
+{"id": "train_0907", "expression": "77 * 8", "difficulty": "medium", "completion": "77 * 8 = 616\nFINAL: 616", "prediction": 616, "tokens": 18, "target": 616}
+{"id": "train_0908", "expression": "(72 - 44) * 7", "difficulty": "hard", "completion": "(72 - 44) * 7 = 28 * 7 = 196\nFINAL: 196", "prediction": 196, "tokens": 31, "target": 196}
+{"id": "train_0910", "expression": "34 + 2 * 6", "difficulty": "medium", "completion": "34 + 2 * 6 = 34 + 12 = 46\nFINAL: 46", "prediction": 46, "tokens": 27, "target": 46}
+{"id": "train_0911", "expression": "26 + 3 * 7", "difficulty": "medium", "completion": "26 + 3 * 7 = 26 + 21 = 47\nFINAL: 47", "prediction": 47, "tokens": 27, "target": 47}
+{"id": "train_0916", "expression": "56 + 3 * 5", "difficulty": "medium", "completion": "56 + 3 * 5 = 56 + 15 = 71\nFINAL: 71", "prediction": 71, "tokens": 27, "target": 71}
+{"id": "train_0919", "expression": "(90 - 18) * 3", "difficulty": "hard", "completion": "(90 - 18) * 3 = 72 * 3 = 216\nFINAL: 216", "prediction": 216, "tokens": 31, "target": 216}
+{"id": "train_0922", "expression": "92 - 66", "difficulty": "easy", "completion": "92 - 66 = 26\nFINAL: 26", "prediction": 26, "tokens": 17, "target": 26}
+{"id": "train_0923", "expression": "33 + 78", "difficulty": "easy", "completion": "33 + 78 = 111\nFINAL: 111", "prediction": 111, "tokens": 19, "target": 111}
+{"id": "train_0926", "expression": "57 * 65 - 45", "difficulty": "hard", "completion": "57 * 65 - 45 = (57 * 60) + (57 * 5) - 45\n= 3420 + 285 - 45\n= 3705 - 45\n= 3660\nFINAL: 3660", "prediction": 3660, "tokens": 74, "target": 3660}
+{"id": "train_0938", "expression": "69 + 94", "difficulty": "easy", "completion": "69 + 94 = 163\nFINAL: 163", "prediction": 163, "tokens": 19, "target": 163}
+{"id": "train_0946", "expression": "(68 - 53) * 3", "difficulty": "hard", "completion": "(68 - 53) * 3 = 15 * 3 = 45\nFINAL: 45", "prediction": 45, "tokens": 29, "target": 45}
+{"id": "train_0948", "expression": "95 - 71", "difficulty": "easy", "completion": "95 - 71 = 24\nFINAL: 24", "prediction": 24, "tokens": 17, "target": 24}
+{"id": "train_0963", "expression": "95 + 2 * 8", "difficulty": "medium", "completion": "95 + 2 * 8 = 95 + 16 = 111\nFINAL: 111", "prediction": 111, "tokens": 29, "target": 111}
+{"id": "train_0964", "expression": "47 - 10", "difficulty": "easy", "completion": "47 - 10 = 37\nFINAL: 37", "prediction": 37, "tokens": 17, "target": 37}
+{"id": "train_0965", "expression": "24 * 38 - 79", "difficulty": "hard", "completion": "24 * 38 - 79 = (24 * 30) + (24 * 8) - 79\n= 720 + 192 - 79\n= 912 - 79\n= 833\nFINAL: 833", "prediction": 833, "tokens": 70, "target": 833}
+{"id": "train_0967", "expression": "40 * 67 - 89", "difficulty": "hard", "completion": "40 * 67 - 89 = (40 * 60) + (40 * 7) - 89\n= 2400 + 280 - 89\n= 2680 - 89\n= 2591\nFINAL: 2591", "prediction": 2591, "tokens": 74, "target": 2591}
+{"id": "train_0978", "expression": "22 + 36", "difficulty": "easy", "completion": "22 + 36 = 58\nFINAL: 58", "prediction": 58, "tokens": 17, "target": 58}
+{"id": "train_0992", "expression": "82 - 55", "difficulty": "easy", "completion": "82 - 55 = 27\nFINAL: 27", "prediction": 27, "tokens": 17, "target": 27}
+{"id": "train_0998", "expression": "(56 - 30) * 6", "difficulty": "hard", "completion": "(56 - 30) * 6 = 26 * 6 = 156\nFINAL: 156", "prediction": 156, "tokens": 31, "target": 156}
+{"id": "train_1006", "expression": "(35 - 17) * 2", "difficulty": "hard", "completion": "(35 - 17) * 2 = 18 * 2 = 36\nFINAL: 36", "prediction": 36, "tokens": 29, "target": 36}
+{"id": "train_1008", "expression": "20 + 74", "difficulty": "easy", "completion": "20 + 74 = 94\nFINAL: 94", "prediction": 94, "tokens": 17, "target": 94}
+{"id": "train_1011", "expression": "29 * 3", "difficulty": "medium", "completion": "29 * 3 = 87\nFINAL: 87", "prediction": 87, "tokens": 16, "target": 87}
+{"id": "train_1012", "expression": "46 * 7", "difficulty": "medium", "completion": "46 * 7 = 322\nFINAL: 322", "prediction": 322, "tokens": 18, "target": 322}
+{"id": "train_1014", "expression": "56 + 5 * 6", "difficulty": "medium", "completion": "56 + 5 * 6 = 56 + 30 = 86\nFINAL: 86", "prediction": 86, "tokens": 27, "target": 86}
+{"id": "train_1016", "expression": "43 + 2 * 3", "difficulty": "medium", "completion": "43 + 2 * 3 = 43 + 6 = 50\nFINAL: 50", "prediction": 50, "tokens": 26, "target": 49}
+{"id": "train_1025", "expression": "27 + 44", "difficulty": "easy", "completion": "27 + 44 = 71\nFINAL: 71", "prediction": 71, "tokens": 17, "target": 71}
+{"id": "train_1026", "expression": "19 + 48", "difficulty": "easy", "completion": "19 + 48 = 67\nFINAL: 67", "prediction": 67, "tokens": 17, "target": 67}
+{"id": "train_1027", "expression": "98 + 3 * 6", "difficulty": "medium", "completion": "98 + 3 * 6 = 98 + 18 = 116\nFINAL: 116", "prediction": 116, "tokens": 29, "target": 116}
+{"id": "train_1030", "expression": "(96 - 41) * 9", "difficulty": "hard", "completion": "(96 - 41) * 9 = 55 * 9 = 495\nFINAL: 495", "prediction": 495, "tokens": 31, "target": 495}
+{"id": "train_1031", "expression": "(72 - 51) * 7", "difficulty": "hard", "completion": "(72 - 51) * 7 = 21 * 7 = 147\nFINAL: 147", "prediction": 147, "tokens": 31, "target": 147}
+{"id": "train_1038", "expression": "93 * 99 - 24", "difficulty": "hard", "completion": "93 * 99 - 24 = (93 * 90) + (93 * 9) - 24\n= 8370 + 837 - 24\n= 9207 - 24\n= 9183\nFINAL: 9183", "prediction": 9183, "tokens": 74, "target": 9183}
+{"id": "train_1041", "expression": "(97 - 75) * 7", "difficulty": "hard", "completion": "(97 - 75) * 7 = 22 * 7 = 154\nFINAL: 154", "prediction": 154, "tokens": 31, "target": 154}
+{"id": "train_1042", "expression": "33 + 7 * 8", "difficulty": "medium", "completion": "33 + 7 * 8 = 33 + 56 = 89\nFINAL: 89", "prediction": 89, "tokens": 27, "target": 89}
+{"id": "train_1056", "expression": "50 - 42", "difficulty": "easy", "completion": "50 - 42 = 8\nFINAL: 8", "prediction": 8, "tokens": 15, "target": 8}
+{"id": "train_1064", "expression": "35 * 39 - 19", "difficulty": "hard", "completion": "35 * 39 - 19 = (35 * 30) + (35 * 9) - 19\n= 1050 + 315 - 19\n= 1365 - 19\n= 1346\nFINAL: 1346", "prediction": 1346, "tokens": 74, "target": 1346}
+{"id": "train_1068", "expression": "66 * 8", "difficulty": "medium", "completion": "66 * 8 = 528\nFINAL: 528", "prediction": 528, "tokens": 18, "target": 528}
+{"id": "train_1090", "expression": "12 + 84", "difficulty": "easy", "completion": "12 + 84 = 96\nFINAL: 96", "prediction": 96, "tokens": 17, "target": 96}
+{"id": "train_1091", "expression": "28 * 52 - 36", "difficulty": "hard", "completion": "28 * 52 - 36 = (28 * 50) + (28 * 2) - 36\n= 1400 + 56 - 36\n= 1456 - 36\n= 1420\nFINAL: 1420", "prediction": 1420, "tokens": 73, "target": 1420}
+{"id": "train_1097", "expression": "88 + 2 * 2", "difficulty": "medium", "completion": "88 + 2 * 2 = 88 + 4 = 92\nFINAL: 92", "prediction": 92, "tokens": 26, "target": 92}
+{"id": "train_1101", "expression": "37 + 59", "difficulty": "easy", "completion": "37 + 59 = 96\nFINAL: 96", "prediction": 96, "tokens": 17, "target": 96}
+{"id": "train_1102", "expression": "98 * 5", "difficulty": "medium", "completion": "98 * 5 = 490\nFINAL: 490", "prediction": 490, "tokens": 18, "target": 490}
+{"id": "train_1105", "expression": "(59 - 15) * 2", "difficulty": "hard", "completion": "(59 - 15) * 2 = 44 * 2 = 88\nFINAL: 88", "prediction": 88, "tokens": 29, "target": 88}
+{"id": "train_1113", "expression": "36 * 45 - 83", "difficulty": "hard", "completion": "36 * 45 - 83 = (36 * 40) + (36 * 5) - 83\n= 1440 + 180 - 83\n= 1620 - 83\n= 1537\nFINAL: 1537", "prediction": 1537, "tokens": 74, "target": 1537}
+{"id": "train_1116", "expression": "58 * 63 - 97", "difficulty": "hard", "completion": "58 * 63 - 97 = (58 * 60) + (58 * 3) - 97\n= 3480 + 174 - 97\n= 3654 - 97\n= 3557\nFINAL: 3557", "prediction": 3557, "tokens": 74, "target": 3557}
+{"id": "train_1138", "expression": "(94 - 19) * 5", "difficulty": "hard", "completion": "(94 - 19) * 5 = 75 * 5 = 375\nFINAL: 375", "prediction": 375, "tokens": 31, "target": 375}
+{"id": "train_1139", "expression": "62 * 8", "difficulty": "medium", "completion": "62 * 8 = 496\nFINAL: 496", "prediction": 496, "tokens": 18, "target": 496}
+{"id": "train_1141", "expression": "26 * 3", "difficulty": "medium", "completion": "26 * 3 = 78\nFINAL: 78", "prediction": 78, "tokens": 16, "target": 78}
+{"id": "train_1148", "expression": "(78 - 36) * 5", "difficulty": "hard", "completion": "(78 - 36) * 5 = 42 * 5 = 210\nFINAL: 210", "prediction": 210, "tokens": 31, "target": 210}
+{"id": "train_1165", "expression": "(87 - 32) * 3", "difficulty": "hard", "completion": "(87 - 32) * 3 = 55 * 3 = 165\nFINAL: 165", "prediction": 165, "tokens": 31, "target": 165}
+{"id": "train_1169", "expression": "(72 - 25) * 9", "difficulty": "hard", "completion": "(72 - 25) * 9 = 47 * 9 = 423\nFINAL: 423", "prediction": 423, "tokens": 31, "target": 423}
+{"id": "train_1176", "expression": "20 - 13", "difficulty": "easy", "completion": "20 - 13 = 7\nFINAL: 7", "prediction": 7, "tokens": 15, "target": 7}
+{"id": "train_1177", "expression": "54 + 69", "difficulty": "easy", "completion": "54 + 69 = 123\nFINAL: 123", "prediction": 123, "tokens": 19, "target": 123}
+{"id": "train_1179", "expression": "80 - 58", "difficulty": "easy", "completion": "80 - 58 = 22\nFINAL: 22", "prediction": 22, "tokens": 17, "target": 22}
+{"id": "train_1187", "expression": "43 + 6 * 7", "difficulty": "medium", "completion": "43 + 6 * 7 = 43 + 42 = 85\nFINAL: 85", "prediction": 85, "tokens": 27, "target": 85}
+{"id": "train_1192", "expression": "98 + 3 * 3", "difficulty": "medium", "completion": "98 + 3 * 3 = 98 + 9 = 107\nFINAL: 107", "prediction": 107, "tokens": 28, "target": 107}
+{"id": "train_1200", "expression": "47 * 79 - 19", "difficulty": "hard", "completion": "47 * 79 - 19 = (47 * 70) + (47 * 9) - 19\n= 3290 + 423 - 19\n= 3713 - 19\n= 3704\nFINAL: 3704", "prediction": 3704, "tokens": 74, "target": 3694}
+{"id": "train_1212", "expression": "41 + 59", "difficulty": "easy", "completion": "41 + 59 = 100\nFINAL: 100", "prediction": 100, "tokens": 19, "target": 100}
+{"id": "train_1226", "expression": "70 * 7", "difficulty": "medium", "completion": "70 * 7 = 490\nFINAL: 490", "prediction": 490, "tokens": 18, "target": 490}
+{"id": "train_1228", "expression": "68 - 43", "difficulty": "easy", "completion": "68 - 43 = 25\nFINAL: 25", "prediction": 25, "tokens": 17, "target": 25}
+{"id": "train_1229", "expression": "37 * 89 - 81", "difficulty": "hard", "completion": "37 * 89 - 81 = (37 * 80) + (37 * 9) - 81\n= 3060 + 333 - 81\n= 3393 - 81\n= 3312\nFINAL: 3312", "prediction": 3312, "tokens": 74, "target": 3212}
+{"id": "train_1232", "expression": "81 - 46", "difficulty": "easy", "completion": "81 - 46 = 35\nFINAL: 35", "prediction": 35, "tokens": 17, "target": 35}
+{"id": "train_1241", "expression": "(44 - 20) * 6", "difficulty": "hard", "completion": "(44 - 20) * 6 = 24 * 6 = 144\nFINAL: 144", "prediction": 144, "tokens": 31, "target": 144}
+{"id": "train_1243", "expression": "64 + 76", "difficulty": "easy", "completion": "64 + 76 = 140\nFINAL: 140", "prediction": 140, "tokens": 19, "target": 140}
+{"id": "train_1251", "expression": "79 + 4 * 5", "difficulty": "medium", "completion": "79 + 4 * 5 = 79 + 20 = 99\nFINAL: 99", "prediction": 99, "tokens": 27, "target": 99}
+{"id": "train_1265", "expression": "(34 - 17) * 7", "difficulty": "hard", "completion": "(34 - 17) * 7 = 17 * 7 = 119\nFINAL: 119", "prediction": 119, "tokens": 31, "target": 119}
+{"id": "train_1269", "expression": "41 * 73 - 89", "difficulty": "hard", "completion": "41 * 73 - 89 = (41 * 70) + (41 * 3) - 89\n= 2870 + 123 - 89\n= 2993 - 89\n= 2904\nFINAL: 2904", "prediction": 2904, "tokens": 74, "target": 2904}
+{"id": "train_1283", "expression": "61 * 69 - 94", "difficulty": "hard", "completion": "61 * 69 - 94 = (61 * 60) + (61 * 9) - 94\n= 3660 + 549 - 94\n= 4209 - 94\n= 4115\nFINAL: 4115", "prediction": 4115, "tokens": 74, "target": 4115}
+{"id": "train_1289", "expression": "28 * 57 - 51", "difficulty": "hard", "completion": "28 * 57 - 51 = (28 * 50) + (28 * 7) - 51\n= 1400 + 196 - 51\n= 1596 - 51\n= 1545\nFINAL: 1545", "prediction": 1545, "tokens": 74, "target": 1545}
+{"id": "train_1298", "expression": "23 * 67 - 55", "difficulty": "hard", "completion": "23 * 67 - 55 = (23 * 60) + (23 * 7) - 55\n= 1480 + 161 - 55\n= 1641 - 55\n= 1586\nFINAL: 1586", "prediction": 1586, "tokens": 74, "target": 1486}
+{"id": "train_1305", "expression": "(89 - 45) * 7", "difficulty": "hard", "completion": "(89 - 45) * 7 = 44 * 7 = 308\nFINAL: 308", "prediction": 308, "tokens": 31, "target": 308}
+{"id": "train_1320", "expression": "95 * 4", "difficulty": "medium", "completion": "95 * 4 = 380\nFINAL: 380", "prediction": 380, "tokens": 18, "target": 380}
+{"id": "train_1324", "expression": "38 + 98", "difficulty": "easy", "completion": "38 + 98 = 136\nFINAL: 136", "prediction": 136, "tokens": 19, "target": 136}
+{"id": "train_1325", "expression": "84 * 2", "difficulty": "medium", "completion": "84 * 2 = 168\nFINAL: 168", "prediction": 168, "tokens": 18, "target": 168}
+{"id": "train_1331", "expression": "85 + 4 * 9", "difficulty": "medium", "completion": "85 + 4 * 9 = 85 + 36 = 121\nFINAL: 121", "prediction": 121, "tokens": 29, "target": 121}
+{"id": "train_1333", "expression": "36 - 18", "difficulty": "easy", "completion": "36 - 18 = 18\nFINAL: 18", "prediction": 18, "tokens": 17, "target": 18}
+{"id": "train_1340", "expression": "86 + 2 * 3", "difficulty": "medium", "completion": "86 + 2 * 3 = 86 + 6 = 92\nFINAL: 92", "prediction": 92, "tokens": 26, "target": 92}
+{"id": "train_1343", "expression": "44 + 2 * 9", "difficulty": "medium", "completion": "44 + 2 * 9 = 44 + 18 = 62\nFINAL: 62", "prediction": 62, "tokens": 27, "target": 62}
+{"id": "train_1350", "expression": "(72 - 41) * 4", "difficulty": "hard", "completion": "(72 - 41) * 4 = 31 * 4 = 124\nFINAL: 124", "prediction": 124, "tokens": 31, "target": 124}
+{"id": "train_1352", "expression": "99 * 7", "difficulty": "medium", "completion": "99 * 7 = 693\nFINAL: 693", "prediction": 693, "tokens": 18, "target": 693}
+{"id": "train_1363", "expression": "42 - 33", "difficulty": "easy", "completion": "42 - 33 = 9\nFINAL: 9", "prediction": 9, "tokens": 15, "target": 9}
+{"id": "train_1367", "expression": "25 + 30", "difficulty": "easy", "completion": "25 + 30 = 55\nFINAL: 55", "prediction": 55, "tokens": 17, "target": 55}
+{"id": "train_1370", "expression": "43 * 61 - 12", "difficulty": "hard", "completion": "43 * 61 - 12 = (43 * 60) + (43 * 1) - 12\n= 2580 + 43 - 12\n= 2623 - 12\n= 2611\nFINAL: 2611", "prediction": 2611, "tokens": 73, "target": 2611}
+{"id": "train_1389", "expression": "10 * 92 - 15", "difficulty": "hard", "completion": "10 * 92 - 15 = (10 * 90) + (10 * 2) - 15\n= 900 + 20 - 15\n= 920 - 15\n= 905\nFINAL: 905", "prediction": 905, "tokens": 69, "target": 905}
+{"id": "train_1393", "expression": "41 * 93 - 59", "difficulty": "hard", "completion": "41 * 93 - 59 = (41 * 90) + (41 * 3) - 59\n= 3690 + 123 - 59\n= 3813 - 59\n= 3754\nFINAL: 3754", "prediction": 3754, "tokens": 74, "target": 3754}
+{"id": "train_1395", "expression": "32 + 87", "difficulty": "easy", "completion": "32 + 87 = 119\nFINAL: 119", "prediction": 119, "tokens": 19, "target": 119}
+{"id": "train_1399", "expression": "(50 - 40) * 3", "difficulty": "hard", "completion": "(50 - 40) * 3 = 10 * 3 = 30\nFINAL: 30", "prediction": 30, "tokens": 29, "target": 30}
+{"id": "train_1421", "expression": "72 * 2", "difficulty": "medium", "completion": "72 * 2 = 144\nFINAL: 144", "prediction": 144, "tokens": 18, "target": 144}
+{"id": "train_1423", "expression": "46 * 8", "difficulty": "medium", "completion": "46 * 8 = 368\nFINAL: 368", "prediction": 368, "tokens": 18, "target": 368}
+{"id": "train_1424", "expression": "79 + 4 * 7", "difficulty": "medium", "completion": "79 + 4 * 7 = 79 + 28 = 107\nFINAL: 107", "prediction": 107, "tokens": 29, "target": 107}
+{"id": "train_1444", "expression": "61 - 61", "difficulty": "easy", "completion": "61 - 61 = 0\nFINAL: 0", "prediction": 0, "tokens": 15, "target": 0}
+{"id": "train_1448", "expression": "(99 - 95) * 3", "difficulty": "hard", "completion": "(99 - 95) * 3 = 4 * 3 = 12\nFINAL: 12", "prediction": 12, "tokens": 28, "target": 12}
+{"id": "train_1450", "expression": "18 + 23", "difficulty": "easy", "completion": "18 + 23 = 41\nFINAL: 41", "prediction": 41, "tokens": 17, "target": 41}
+{"id": "train_1457", "expression": "26 * 56 - 56", "difficulty": "hard", "completion": "26 * 56 - 56 = (26 * 50) + (26 * 6) - 56\n= 1300 + 156 - 56\n= 1456 - 56\n= 1400\nFINAL: 1400", "prediction": 1400, "tokens": 74, "target": 1400}
+{"id": "train_1460", "expression": "47 - 42", "difficulty": "easy", "completion": "47 - 42 = 5\nFINAL: 5", "prediction": 5, "tokens": 15, "target": 5}
+{"id": "train_1462", "expression": "(20 - 19) * 7", "difficulty": "hard", "completion": "(20 - 19) * 7 = 1 * 7 = 7\nFINAL: 7", "prediction": 7, "tokens": 26, "target": 7}
+{"id": "train_1464", "expression": "67 + 7 * 9", "difficulty": "medium", "completion": "67 + 7 * 9 = 67 + 63 = 130\nFINAL: 130", "prediction": 130, "tokens": 29, "target": 130}
+{"id": "train_1465", "expression": "59 + 5 * 5", "difficulty": "medium", "completion": "59 + 5 * 5 = 59 + 25 = 84\nFINAL: 84", "prediction": 84, "tokens": 27, "target": 84}
+{"id": "train_1468", "expression": "33 + 94", "difficulty": "easy", "completion": "33 + 94 = 127\nFINAL: 127", "prediction": 127, "tokens": 19, "target": 127}
+{"id": "train_1473", "expression": "10 * 9", "difficulty": "medium", "completion": "10 * 9 = 90\nFINAL: 90", "prediction": 90, "tokens": 16, "target": 90}
+{"id": "train_1474", "expression": "88 + 6 * 8", "difficulty": "medium", "completion": "88 + 6 * 8 = 88 + 48 = 136\nFINAL: 136", "prediction": 136, "tokens": 29, "target": 136}
+{"id": "train_1475", "expression": "(70 - 56) * 2", "difficulty": "hard", "completion": "(70 - 56) * 2 = 14 * 2 = 28\nFINAL: 28", "prediction": 28, "tokens": 29, "target": 28}
+{"id": "train_1493", "expression": "54 * 70 - 87", "difficulty": "hard", "completion": "54 * 70 - 87 = (54 * 70) - 87\n= 3780 - 87\n= 3693\nFINAL: 3693", "prediction": 3693, "tokens": 50, "target": 3693}
+{"id": "train_1499", "expression": "94 - 84", "difficulty": "easy", "completion": "94 - 84 = 10\n\nFINAL: 10", "prediction": 10, "tokens": 17, "target": 10}
+{"id": "train_1505", "expression": "59 + 80", "difficulty": "easy", "completion": "59 + 80 = 139\nFINAL: 139", "prediction": 139, "tokens": 19, "target": 139}
+{"id": "train_1510", "expression": "(94 - 33) * 7", "difficulty": "hard", "completion": "(94 - 33) * 7 = 61 * 7 = 427\nFINAL: 427", "prediction": 427, "tokens": 31, "target": 427}
+{"id": "train_1521", "expression": "16 + 2 * 7", "difficulty": "medium", "completion": "16 + 2 * 7 = 16 + 14 = 30\nFINAL: 30", "prediction": 30, "tokens": 27, "target": 30}
+{"id": "train_1523", "expression": "60 - 52", "difficulty": "easy", "completion": "60 - 52 = 8\nFINAL: 8", "prediction": 8, "tokens": 15, "target": 8}
+{"id": "train_1524", "expression": "92 * 2", "difficulty": "medium", "completion": "92 * 2 = 184\nFINAL: 184", "prediction": 184, "tokens": 18, "target": 184}
+{"id": "train_1534", "expression": "58 * 99 - 18", "difficulty": "hard", "completion": "58 * 99 - 18 = (58 * 90) + (58 * 9) - 18\n= 5220 + 522 - 18\n= 5742 - 18\n= 5724\nFINAL: 5724", "prediction": 5724, "tokens": 74, "target": 5724}
+{"id": "train_1563", "expression": "68 + 89", "difficulty": "easy", "completion": "68 + 89 = 157\nFINAL: 157", "prediction": 157, "tokens": 19, "target": 157}
+{"id": "train_1577", "expression": "(93 - 56) * 5", "difficulty": "hard", "completion": "(93 - 56) * 5 = 37 * 5 = 185\nFINAL: 185", "prediction": 185, "tokens": 31, "target": 185}
+{"id": "train_1583", "expression": "15 + 5 * 8", "difficulty": "medium", "completion": "15 + 5 * 8 = 15 + 40 = 55\nFINAL: 55", "prediction": 55, "tokens": 27, "target": 55}
+{"id": "train_1585", "expression": "12 + 62", "difficulty": "easy", "completion": "12 + 62 = 74\nFINAL: 74", "prediction": 74, "tokens": 17, "target": 74}
+{"id": "train_1591", "expression": "92 + 2 * 7", "difficulty": "medium", "completion": "92 + 2 * 7 = 92 + 14 = 106\nFINAL: 106", "prediction": 106, "tokens": 29, "target": 106}
+{"id": "train_1596", "expression": "49 - 11", "difficulty": "easy", "completion": "49 - 11 = 38\nFINAL: 38", "prediction": 38, "tokens": 17, "target": 38}
+{"id": "train_1599", "expression": "74 + 91", "difficulty": "easy", "completion": "74 + 91 = 165\nFINAL: 165", "prediction": 165, "tokens": 19, "target": 165}
+{"id": "train_1605", "expression": "44 - 33", "difficulty": "easy", "completion": "44 - 33 = 11\nFINAL: 11", "prediction": 11, "tokens": 17, "target": 11}
+{"id": "train_1621", "expression": "97 * 2", "difficulty": "medium", "completion": "97 * 2 = 194\nFINAL: 194", "prediction": 194, "tokens": 18, "target": 194}
+{"id": "train_1627", "expression": "86 + 88", "difficulty": "easy", "completion": "86 + 88 = 174\nFINAL: 174", "prediction": 174, "tokens": 19, "target": 174}
+{"id": "train_1628", "expression": "30 * 58 - 12", "difficulty": "hard", "completion": "30 * 58 - 12 = (30 * 50) + (30 * 8) - 12\n= 1500 + 240 - 12\n= 1740 - 12\n= 1728\nFINAL: 1728", "prediction": 1728, "tokens": 74, "target": 1728}
+{"id": "train_1633", "expression": "32 + 5 * 7", "difficulty": "medium", "completion": "32 + 5 * 7 = 32 + 35 = 67\nFINAL: 67", "prediction": 67, "tokens": 27, "target": 67}
+{"id": "train_1635", "expression": "(83 - 22) * 6", "difficulty": "hard", "completion": "(83 - 22) * 6 = 61 * 6 = 366\nFINAL: 366", "prediction": 366, "tokens": 31, "target": 366}
+{"id": "train_1638", "expression": "68 * 2", "difficulty": "medium", "completion": "68 * 2 = 136\nFINAL: 136", "prediction": 136, "tokens": 18, "target": 136}
+{"id": "train_1649", "expression": "31 + 3 * 5", "difficulty": "medium", "completion": "31 + 3 * 5 = 31 + 15 = 46\nFINAL: 46", "prediction": 46, "tokens": 27, "target": 46}
+{"id": "train_1661", "expression": "45 + 2 * 7", "difficulty": "medium", "completion": "45 + 2 * 7 = 45 + 14 = 59\nFINAL: 59", "prediction": 59, "tokens": 27, "target": 59}
+{"id": "train_1662", "expression": "(60 - 31) * 8", "difficulty": "hard", "completion": "(60 - 31) * 8 = 29 * 8 = 232\nFINAL: 232", "prediction": 232, "tokens": 31, "target": 232}
+{"id": "train_1663", "expression": "80 - 54", "difficulty": "easy", "completion": "80 - 54 = 26\nFINAL: 26", "prediction": 26, "tokens": 17, "target": 26}
+{"id": "train_1666", "expression": "70 + 99", "difficulty": "easy", "completion": "70 + 99 = 169\nFINAL: 169", "prediction": 169, "tokens": 19, "target": 169}
+{"id": "train_1686", "expression": "14 * 37 - 73", "difficulty": "hard", "completion": "14 * 37 - 73 = (14 * 30) + (14 * 7) - 73\n= 420 + 98 - 73\n= 518 - 73\n= 445\nFINAL: 445", "prediction": 445, "tokens": 69, "target": 445}
+{"id": "train_1687", "expression": "18 + 5 * 8", "difficulty": "medium", "completion": "18 + 5 * 8 = 18 + 40 = 58\nFINAL: 58", "prediction": 58, "tokens": 27, "target": 58}
+{"id": "train_1688", "expression": "97 - 83", "difficulty": "easy", "completion": "97 - 83 = 14\nFINAL: 14", "prediction": 14, "tokens": 17, "target": 14}
+{"id": "train_1701", "expression": "59 + 62", "difficulty": "easy", "completion": "59 + 62 = 121\nFINAL: 121", "prediction": 121, "tokens": 19, "target": 121}
+{"id": "train_1704", "expression": "21 + 36", "difficulty": "easy", "completion": "21 + 36 = 57\nFINAL: 57", "prediction": 57, "tokens": 17, "target": 57}
+{"id": "train_1716", "expression": "40 + 62", "difficulty": "easy", "completion": "40 + 62 = 102\nFINAL: 102", "prediction": 102, "tokens": 19, "target": 102}
+{"id": "train_1718", "expression": "98 * 7", "difficulty": "medium", "completion": "98 * 7 = 686\nFINAL: 686", "prediction": 686, "tokens": 18, "target": 686}
+{"id": "train_1719", "expression": "62 * 87 - 90", "difficulty": "hard", "completion": "62 * 87 - 90 = (62 * 80) + (62 * 7) - 90\n= 5040 + 434 - 90\n= 5474 - 90\n= 5384\nFINAL: 5384", "prediction": 5384, "tokens": 74, "target": 5304}
+{"id": "train_1725", "expression": "(92 - 29) * 4", "difficulty": "hard", "completion": "(92 - 29) * 4 = 63 * 4 = 252\nFINAL: 252", "prediction": 252, "tokens": 31, "target": 252}
+{"id": "train_1726", "expression": "35 * 4", "difficulty": "medium", "completion": "35 * 4 = 140\nFINAL: 140", "prediction": 140, "tokens": 18, "target": 140}
+{"id": "train_1727", "expression": "98 - 67", "difficulty": "easy", "completion": "98 - 67 = 31\nFINAL: 31", "prediction": 31, "tokens": 17, "target": 31}
+{"id": "train_1735", "expression": "87 * 2", "difficulty": "medium", "completion": "87 * 2 = 174\nFINAL: 174", "prediction": 174, "tokens": 18, "target": 174}
+{"id": "train_1736", "expression": "46 + 90", "difficulty": "easy", "completion": "46 + 90 = 136\nFINAL: 136", "prediction": 136, "tokens": 19, "target": 136}
+{"id": "train_1752", "expression": "58 + 6 * 8", "difficulty": "medium", "completion": "58 + 6 * 8 = 58 + 48 = 106\nFINAL: 106", "prediction": 106, "tokens": 29, "target": 106}
+{"id": "train_1755", "expression": "(91 - 67) * 2", "difficulty": "hard", "completion": "(91 - 67) * 2 = 24 * 2 = 48\nFINAL: 48", "prediction": 48, "tokens": 29, "target": 48}
+{"id": "train_1763", "expression": "16 * 27 - 25", "difficulty": "hard", "completion": "16 * 27 - 25 = (16 * 20) + (16 * 7) - 25\n= 320 + 112 - 25\n= 432 - 25\n= 407\nFINAL: 407", "prediction": 407, "tokens": 70, "target": 407}
+{"id": "train_1770", "expression": "94 + 95", "difficulty": "easy", "completion": "94 + 95 = 189\nFINAL: 189", "prediction": 189, "tokens": 19, "target": 189}
+{"id": "train_1772", "expression": "65 * 97 - 60", "difficulty": "hard", "completion": "65 * 97 - 60 = (65 * 90) + (65 * 7) - 60\n= 5850 + 455 - 60\n= 6305 - 60\n= 6245\nFINAL: 6245", "prediction": 6245, "tokens": 74, "target": 6245}
+{"id": "train_1774", "expression": "16 * 99 - 50", "difficulty": "hard", "completion": "16 * 99 - 50 = (16 * 90) + (16 * 9)\n= 1440 + 144\n= 1584\nFINAL: 1584", "prediction": 1584, "tokens": 54, "target": 1534}
+{"id": "train_1780", "expression": "30 + 2 * 8", "difficulty": "medium", "completion": "30 + 2 * 8 = 30 + 16 = 46\nFINAL: 46", "prediction": 46, "tokens": 27, "target": 46}
+{"id": "train_1796", "expression": "(59 - 49) * 6", "difficulty": "hard", "completion": "(59 - 49) * 6 = 10 * 6 = 60\nFINAL: 60", "prediction": 60, "tokens": 29, "target": 60}

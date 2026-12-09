@@ -1,0 +1,21 @@
+{
+  "n": 300,
+  "invalid": 0,
+  "hit_token_limit": 0,
+  "mean_tokens": 6.676666666666667,
+  "seconds": 10.27520203600011,
+  "prompt": "p0",
+  "max_new": 128,
+  "adapter": "runs/v1_p0/checkpoint-450",
+  "split_rate_mulsub": 0.0,
+  "acc_all": 0.51,
+  "acc_easy": 1.0,
+  "acc_medium": 0.49,
+  "acc_hard": 0.04,
+  "acc_add": 1.0,
+  "acc_sub": 1.0,
+  "acc_mul1": 0.94,
+  "acc_addmul": 0.04,
+  "acc_submul": 0.06,
+  "acc_mulsub": 0.02
+}

@@ -1,0 +1,53 @@
+>>> /usr/bin/python3 -u passrate.py --adapter init/c5_hard --prompt p2 --exclude_csv holdout.csv --k 16 --output filt/r0_shard0.csv --shard 0 --num_shards 2
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796781105.643301      99 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+750 questions x 16 samples (shard 0/2)
+  16/750 questions, 11s
+  32/750 questions, 21s
+  48/750 questions, 33s
+  64/750 questions, 45s
+  80/750 questions, 58s
+  96/750 questions, 72s
+  112/750 questions, 87s
+  128/750 questions, 103s
+  144/750 questions, 114s
+  160/750 questions, 128s
+  176/750 questions, 142s
+  192/750 questions, 157s
+  208/750 questions, 172s
+  224/750 questions, 180s
+  240/750 questions, 195s
+  256/750 questions, 209s
+  272/750 questions, 224s
+  288/750 questions, 238s
+  304/750 questions, 253s
+  320/750 questions, 268s
+  336/750 questions, 281s
+  352/750 questions, 296s
+  368/750 questions, 311s
+  384/750 questions, 325s
+  400/750 questions, 340s
+  416/750 questions, 354s
+  432/750 questions, 368s
+  448/750 questions, 383s
+  464/750 questions, 398s
+  480/750 questions, 412s
+  496/750 questions, 421s
+  512/750 questions, 435s
+  528/750 questions, 450s
+  544/750 questions, 465s
+  560/750 questions, 479s
+  576/750 questions, 494s
+  592/750 questions, 503s
+  608/750 questions, 517s
+  624/750 questions, 532s
+  640/750 questions, 546s
+  656/750 questions, 561s
+  672/750 questions, 575s
+  688/750 questions, 590s
+  704/750 questions, 610s
+  720/750 questions, 624s
+  736/750 questions, 639s
+  750/750 questions, 652s
+{"questions": 750, "k": 16, "mixed": 14, "all_correct": 733, "all_wrong": 3, "seconds": 651.899392396}
+JOB_DONE

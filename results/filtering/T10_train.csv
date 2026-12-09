@@ -1,0 +1,35 @@
+id,expression,difficulty,answer
+train_0053,11 * 89 - 65,hard,914
+train_0131,24 * 83 - 14,hard,1978
+train_0200,32 * 95 - 53,hard,2987
+train_0235,66 * 9,medium,594
+train_0286,38 * 88 - 89,hard,3255
+train_0328,42 * 73 - 50,hard,3016
+train_0370,53 * 7,medium,371
+train_0384,52 * 59 - 93,hard,2975
+train_0387,52 * 69 - 84,hard,3504
+train_0451,53 * 99 - 45,hard,5202
+train_0533,39 * 78 - 57,hard,2985
+train_0565,22 * 92 - 40,hard,1984
+train_0582,48 * 64 - 61,hard,3011
+train_0789,72 * 72 - 89,hard,5095
+train_0831,59 * 95 - 38,hard,5567
+train_0847,68 * 93 - 97,hard,6227
+train_0906,42 * 72 - 93,hard,2931
+train_0975,89 * 94 - 85,hard,8281
+train_0976,79 * 93 - 55,hard,7292
+train_0986,38 * 54 - 32,hard,2020
+train_1010,34 * 67 - 76,hard,2202
+train_1108,88 * 6,medium,528
+train_1175,69 * 99 - 29,hard,6802
+train_1262,69 * 89 - 90,hard,6051
+train_1297,(84 - 20) * 8,hard,512
+train_1349,75 * 83 - 86,hard,6139
+train_1358,88 * 8,medium,704
+train_1461,34 * 75 - 28,hard,2522
+train_1509,79 * 93 - 15,hard,7332
+train_1636,89 * 9,medium,801
+train_1645,20 * 99 - 40,hard,1940
+train_1674,57 * 98 - 30,hard,5556
+train_1697,78 * 8,medium,624
+train_1708,82 * 83 - 38,hard,6768
