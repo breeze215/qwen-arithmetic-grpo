@@ -33,7 +33,7 @@ correctly and then drops a carry or borrow in the final addition or subtraction;
 
 | Path | Contents |
 |---|---|
-| `results.ipynb` | **Start here.** Prints the parameter counts, the main comparison, every run, the controlled variations, successes and failures, and how we chose the final pair, and makes every figure. Section 8 (GPU) re-runs inference from the saved adapters and checks it against the logged predictions and the submitted files. |
+| `results.ipynb` | **Start here.** Prints the parameter counts, the main comparison, every run, the controlled variations, successes and failures, and how we chose the final pair, and makes every figure. Section 8 (GPU) re-runs inference from the saved adapters and checks it against the logged predictions and the submitted files; our Kaggle T4 run of it is in `results/gpu_rerun/` (identical completions on every check, 600/600 test answers match both submissions), and without a GPU the notebook checks those files. |
 | `predict.py` | **The exact inference script** used for every submission: one greedy completion, at most 128 new tokens, fixed prompt, the starter parser. |
 | `train.py` | LoRA + GRPO training (TRL 0.18.1). Every option we used is a flag. |
 | `reward.py`, `baseline.py` | The supplied parser, reward and baseline, unchanged. |
