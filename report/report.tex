@@ -403,7 +403,9 @@ estimate, against 99.09\% for the next pair).
 session, the job scripts and logs of all 39 runs, the per-question predictions of all 190 evaluations, the final
 adapters and their ancestors, the submission files, and \texttt{predict.py}, the exact inference script. The notebook
 \texttt{results.ipynb} prints the parameter counts from the adapter files, every table and figure in this report, and,
-on a GPU, re-runs \texttt{predict.py} from the saved adapters and compares the output to the submitted files. Inference
+on a GPU, re-runs \texttt{predict.py} from the saved adapters. On a Kaggle T4 this reproduced the logged completions of
+the base model, the supplied baseline, M2 and M3 word for word (300 of 300 in each of the six checks), and both submission
+files on 600 of 600 test answers. Inference
 uses the model's built-in generation settings, which include a repetition penalty of 1.1 \citep{keskar2019ctrl}, for
 every model including the supplied baseline. Turning the penalty off left M1's completions unchanged, word for word, on
 all 600 unseen questions. GPU training is not bit-for-bit deterministic, so retraining lands near our numbers rather than
