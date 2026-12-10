@@ -197,19 +197,19 @@ Session & What it tried & Runs & Best & Public \\
 \section{Experiments That Did Not Pan Out}
 \label{sec:wrong}
 
-\subsection{Collapse onto the example's answer}
+\subsection{Copying the example's answer}
 \label{sec:collapse}
 In session 2 we switched to prompt p2 and, because $a \times b - c$ was our weakest type, made it two thirds of the
 training data. Every p2 run in that session collapsed within 20 steps, with every completion becoming the eight tokens
-\texttt{FINAL: 6956}, the answer to the worked example. The reward explains it. The frozen model gets about 2\% of
-$a \times b - c$ questions right and rarely writes a parseable answer with p2, so the easiest reward to earn is the 0.1
-format credit, and copying the example's last line earns it every time. Once every completion in a group gives the same
+\texttt{FINAL: 6956}, the answer to the worked example. We think the reward caused this: the frozen model gets about 2\% of $a \times b - c$
+questions right and rarely writes a parseable answer with p2, so the easiest reward to earn is the 0.1 format credit,
+and copying the example's last line earns it every time. Once every completion in a group gives the same
 answer, they all get the same reward and an advantage of 0, so GRPO has no gradient to move away from it. From step 35
 on, every group had zero reward variance. We submitted one of these models without looking at its predictions, and it
 scored 0.0 on the public leaderboard. Afterwards we added the copy guard (Section~\ref{sec:reward}) and a check that
 refuses to write a submission file when one answer makes up more than a few percent of the test predictions.
 
-\subsection{A bonus the model never earns does nothing}
+\subsection{Gated and ungated split bonus}
 \label{sec:gated}
 In session 3 we first trained for 100 steps without the bonus so the model would learn the format, and then added the
 gated split bonus. The model never split an $a \times b - c$ question, and the result was no better than training without
@@ -217,12 +217,12 @@ a bonus. In session 4 we trained with the bonus from step 0, gated and ungated, 
 (Figure~\ref{fig:split}, Table~\ref{tab:var}). The gated run behaved exactly like the run without a bonus: neither ever
 split, and both got 558 of 600. The ungated run split on 94\% of unseen $a \times b - c$ questions and got 587.
 
-The training logs show why. At the start about 65\% of completions run past the 128 token limit, and many of these are
-attempts at the long split. Within 25 steps the model learns to answer in about 24 tokens, because the short direct
-answers are the ones that parse. With the gated bonus a split earns nothing extra until its answer parses, which rarely
-happens, so splitting dies out along with the long completions before the bonus is ever paid. With the ungated bonus a
-split is worth 0.2 even when it is too long to parse, which keeps it among the samples long enough for the model to
-learn to finish it, and from then on a correct split earns 1.2.
+The training logs suggest why this happened. At the start about 65\% of completions run past the 128 token limit, and
+many of these are attempts at the long split. Within 25 steps the model learns to answer in about 24 tokens, since the
+short direct answers are the ones that parse. With the gated bonus a split earns nothing extra until its answer parses,
+which rarely happens, so we think splitting died out along with the long completions before the bonus was ever paid.
+With the ungated bonus a split is worth 0.2 even when it is too long to parse, which seems to have kept it among the
+samples long enough for the model to learn to finish it, and from then on a correct split earns 1.2.
 
 Whether splitting appears also depends on the seed. Of our four ungated runs from the base model at temperature 1.0,
 three reached a split rate of 94 to 96\% and scored 580 to 591. The fourth, seed 1, reached 14\% at step 100, fell back to
@@ -238,7 +238,7 @@ runs that do not, including the gated bonus and seed 1, end between 553 and 559.
 \label{fig:split}
 \end{figure}
 
-\subsection{Running out of training signal}
+\subsection{Too few questions left to learn from}
 \label{sec:signal}
 A GRPO group only gives a gradient if its completions get different rewards, and once the model splits reliably it
 answers almost every training question correctly in every sample. In the last quarter of training, 96\% of the groups in
@@ -285,11 +285,11 @@ probably a little optimistic.
 \subsection{Engineering mistakes}
 \begin{itemize}
   \item \textbf{No check on the submission file} before session 2, as described above.
-  \item \textbf{The wrong rule for choosing the final pair.} Kaggle ranks a team by the better of its two final
-  submissions. We first ranked pairs by how many questions either model got right, which favors pairs that disagree.
-  What matters is the expected value of the higher of the two private scores, which we estimate by drawing 420 question
-  test sets from the 600 unseen questions with replacement \citep{efron1993bootstrap}.
-  \item \textbf{Mislabelled runs.} Matching submissions to runs by the start of their names attached two scores to the
+  \item \textbf{The wrong rule for choosing the final pair.} We first ranked pairs of submissions by how many
+  questions either model got right, which favors pairs that disagree. Since our private score is the better of the two,
+  we switched to the expected value of the higher private score, which we estimate by drawing 420 question test sets
+  from the 600 unseen questions with replacement \citep{efron1993bootstrap}.
+  \item \textbf{Mislabeled runs.} Matching submissions to runs by the start of their names attached two scores to the
   wrong run. We now match on notebook, run and checkpoint, and identify adapter files by their SHA-256 hash.
 \end{itemize}
 
@@ -412,13 +412,14 @@ is not exactly deterministic, so retraining will land close to our numbers rathe
 
 \section{Lessons and limitations}
 \begin{itemize}
-  \item GRPO can only reinforce what the model already samples. The worked example made splitting likely enough for the
-  model to find, while a bonus for something the model never produced had no effect.
-  \item A shaping bonus has to be paid before the behavior is complete. Requiring a parseable answer cut the bonus off at
-  exactly the point where the model needed it.
-  \item The completions told us more than the reward. In session 2 a flat reward of 0.1 looked like slow progress, but
-  the completions showed the model had collapsed.
-  \item The share of groups with zero reward variance showed us when more of the same training would stop helping.
+  \item GRPO only reinforces answers the model already samples. The worked example made splitting common enough for
+  training to pick it up, while a bonus for something the model never wrote had no effect.
+  \item A bonus for part of a behavior worked only when we paid it before the rest of the behavior was right. When we
+  required a parseable answer as well, the bonus was almost never paid.
+  \item In session 2 a flat reward of 0.1 looked like slow progress, and we only saw the collapse once we read the
+  completions, so we now check the completions and not just the reward.
+  \item Tracking the share of groups with zero reward variance showed us when more of the same training would stop
+  helping.
   \item \textbf{Limitations.} Most settings ran with one seed, and seed 1 shows that whether splitting appears is partly
   luck. Our last improvements are within the noise of a count out of 600, and since we chose checkpoints on the same
   questions, our scores on them are slightly optimistic. We also did not try supervised fine tuning, which would have
