@@ -46,15 +46,16 @@
 We train a LoRA adapter with 946,176 parameters to improve Qwen2.5-0.5B-Instruct on integer arithmetic, using only GRPO
 on the 1,800 training questions. The frozen model answers 46.3\% of the validation questions and the supplied GRPO
 baseline answers 47.0\%. Our two final submissions answer 98.7\% and 99.3\%, both get 594 of the 600 questions they never
-trained on, and they score 98.3\% and 97.8\% on the public leaderboard. Most of the gain came from two changes. Adding a
-worked example to the prompt raised validation accuracy from 54\% to 94\% with the same training settings, and a reward
-bonus for splitting a two digit multiplication into tens and ones then raised accuracy on the hardest type,
-$a \times b - c$, from about 59\% to 90\% on unseen questions. The bonus only worked when we paid it whether or not the
-answer line parsed; paid only for parseable answers, it never fired. After that the model answered about 97\% of training
-questions correctly in every sample, so most GRPO groups had no reward variance and gave no gradient, and our last two
-improvements (training only on questions with mixed results, and sampling at a higher temperature) added about 2
-questions in 600 each. We report all 39 training runs, including one that collapsed onto copying the prompt's example
-answer and scored 0 on the leaderboard.
+trained on, and they score 98.3\% and 97.8\% on the public leaderboard. Most of the gain came from two changes. First, we
+added a worked example to the prompt, which raised validation accuracy from 54\% to 94\% with the same training
+settings. Second, we gave the model a small extra reward for breaking a two digit multiplication into tens and ones,
+which raised accuracy on the hardest question type, $a \times b - c$, from about 59\% to 90\% on unseen questions. This
+extra reward only helped when we gave it to every completion that broke up the multiplication. When we gave it only to
+completions that also ended in a valid answer line, the model never learned to break up the multiplication at all. Once
+the model had learned it, it answered about 97\% of the training questions correctly every time we sampled it, which
+left GRPO with very little to learn from. Our last two improvements, training only on the questions the model still
+sometimes got wrong and sampling at a higher temperature, each added about 2 of the 600 questions. We report all 39
+training runs, including one where the model learned to copy the example's answer and scored 0 on the leaderboard.
 \end{abstract}
 
 \section{Overview}
@@ -76,8 +77,9 @@ training.
   private, and M3 scores 99.3\%, 97.8\% and \privMthree{}.
   \item \textbf{Prompt.} With the starter prompt our first GRPO run reached 54\% on validation, and with a worked example
   that splits the multiplication into parts the same settings reached 94\%.
-  \item \textbf{Split bonus.} A bonus of 0.2 for splitting $a \times b$ into tens and ones only helped when it was also paid
-  to completions whose answer line did not parse (Section~\ref{sec:gated}).
+  \item \textbf{Split bonus.} An extra reward of 0.2 for splitting $a \times b$ into tens and ones only helped when every
+  completion that split got it, including ones without a valid answer line. When only completions with a valid answer
+  line got it, the model never learned to split (Section~\ref{sec:gated}).
   \item \textbf{Training signal.} By the end, 95\% of GRPO groups had identical rewards. Filtering for questions with mixed
   results, as in DAPO \citep{yu2025dapo}, and a higher sampling temperature gave our last two gains of about 2 questions
   in 600 each.
