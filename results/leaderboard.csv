@@ -1,9 +1,9 @@
-submission,kaggle_notebook,author,model,adapter,prompt,public,n_600_correct,private,selected_final,csv
-submission1,notebook161a3e1021,Uvindu,session1/v1_attn_lr3e-5 checkpoint-100,adapters/s1_v1_attn_lr3e-5_ckpt100,p1,0.93333,,,False,results/submissions/submission1.csv
-submission2,notebook0c87213fb6,Uvindu,session2/s2_nobonus checkpoint-100 (collapsed),,p2,0.0,,,False,results/submissions/submission2.csv
-submission3,notebook7ef8f7788a,Uvindu,session3/s3a_nobonus checkpoint-400,,p2,0.91666,,,False,results/submissions/submission3.csv
-submission4,notebook4e81014f9e,Uvindu,session4/s4_ungated final,adapters/s4_ungated,p2,0.97777,587.0,,False,results/submissions/submission4.csv
-submission5,notebooke804b7e8e9,Uvindu,session5/s5_seed2 checkpoint-600,adapters/s5_seed2_ckpt600,p2,0.97777,591.0,,False,results/submissions/submission5.csv
-M1,notebookd54eeab861,Michael,michael1/c5_hard final,adapters/m1_c5_hard,p2,0.98333,592.0,,False,results/submissions/M1_c5_hard.csv
-M2,notebook355c7b8d6d,Michael,michael2/d6_refilt final,adapters/m2_d6_refilt,p2,0.98333,594.0,,True,results/submissions/M2_d6_refilt.csv
-M3,notebook55c6c67042,Michael,michael3/t7_T13 checkpoint-100,adapters/m3_t7_T13_ckpt100,p2,0.97777,594.0,,True,results/submissions/M3_t7_T13.csv
+submission,kaggle_notebook,model,adapter,prompt,public,n_600_correct,private,selected_final,csv
+submission1,notebook161a3e1021,session1/v1_attn_lr3e-5 checkpoint-100,adapters/s1_v1_attn_lr3e-5_ckpt100,p1,0.93333,,,False,results/submissions/submission1.csv
+submission2,notebook0c87213fb6,session2/s2_nobonus checkpoint-100 (collapsed),,p2,0.0,,,False,results/submissions/submission2.csv
+submission3,notebook7ef8f7788a,session3/s3a_nobonus checkpoint-400,,p2,0.91666,,,False,results/submissions/submission3.csv
+submission4,notebook4e81014f9e,session4/s4_ungated final,adapters/s4_ungated,p2,0.97777,587.0,,False,results/submissions/submission4.csv
+submission5,notebooke804b7e8e9,session5/s5_seed2 checkpoint-600,adapters/s5_seed2_ckpt600,p2,0.97777,591.0,,False,results/submissions/submission5.csv
+M1,notebookd54eeab861,session6/c5_hard final,adapters/m1_c5_hard,p2,0.98333,592.0,,False,results/submissions/M1_c5_hard.csv
+M2,notebook355c7b8d6d,session7/d6_refilt final,adapters/m2_d6_refilt,p2,0.98333,594.0,,True,results/submissions/M2_d6_refilt.csv
+M3,notebook55c6c67042,session8/t7_T13 checkpoint-100,adapters/m3_t7_T13_ckpt100,p2,0.97777,594.0,,True,results/submissions/M3_t7_T13.csv

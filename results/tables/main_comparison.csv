@@ -2,8 +2,8 @@ model,prompt,val,easy,medium,hard,a*b-c,invalid,holdout,correct of 600,Kaggle pu
 "Frozen base model, starter prompt",p0,0.4633333333333333,0.95,0.41,0.03,0.02,2,,,
 "Frozen base model, our prompt p2",p2,0.0,0.0,0.0,0.0,0.0,300,,,
 Supplied GRPO baseline (150 steps),p0,0.47,0.96,0.43,0.02,0.0,0,,,
-"Ours, session 1 (prompt p1) = submission1",p1,0.9433333333333334,1.0,0.99,0.84,0.68,0,,,0.93333
-"Ours, ungated split bonus = submission4",p2,0.9766666666666668,0.99,0.99,0.95,0.9,0,0.98,587.0,0.97777
-"Ours, M1 (reweighted continuation)",p2,0.99,1.0,1.0,0.97,0.94,0,0.9833333333333332,592.0,0.98333
-"Ours, M2 (pass-rate filtering) FINAL",p2,0.9866666666666668,1.0,1.0,0.96,0.92,0,0.9933333333333332,594.0,0.98333
-"Ours, M3 (sampling temperature 1.3) FINAL",p2,0.9933333333333332,1.0,1.0,0.98,0.96,0,0.9866666666666668,594.0,0.97777
+"Ours, session 1 (prompt p1), submission 1",p1,0.9433333333333334,1.0,0.99,0.84,0.68,0,,,0.93333
+"Ours, ungated split bonus, submission 4",p2,0.9766666666666668,0.99,0.99,0.95,0.9,0,0.98,587.0,0.97777
+"Ours, M1 (reweighted data)",p2,0.99,1.0,1.0,0.97,0.94,0,0.9833333333333332,592.0,0.98333
+"Ours, M2 (filtered by pass rate), final",p2,0.9866666666666668,1.0,1.0,0.96,0.92,0,0.9933333333333332,594.0,0.98333
+"Ours, M3 (sampling temperature 1.3), final",p2,0.9933333333333332,1.0,1.0,0.98,0.96,0,0.9866666666666668,594.0,0.97777
