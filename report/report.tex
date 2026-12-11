@@ -409,8 +409,7 @@ on a GPU it runs \texttt{predict.py} again from the saved adapters. On a Kaggle 
 completions of the base model, the supplied baseline, M2 and M3 (300 of 300 in each of the six checks), and the same
 answers as both submission files on all 600 test questions. Inference uses the model's default generation settings,
 which include a repetition penalty of 1.1 \citep{keskar2019ctrl}, for every model including the supplied baseline, and
-turning the penalty off did not change a single word of M1's completions on the 600 unseen questions. Training on a GPU
-is not exactly deterministic, so retraining will land close to our numbers rather than exactly on them.
+turning the penalty off did not change a single word of M1's completions on the 600 unseen questions.
 
 \section{Lessons and limitations}
 \begin{itemize}
