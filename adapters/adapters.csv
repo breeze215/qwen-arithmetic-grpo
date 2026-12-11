@@ -1,8 +1,8 @@
 adapter,what,trained_in,lora,trainable_params,sha256
-m2_d6_refilt,M2: final pick 1 (Kaggle 355c7b8d6d),michael2/d6_refilt final,"r7 alpha 32.0 on k_proj,o_proj,q_proj,v_proj",946176,83d9cd1a697ada24a9582068adfd0fb8144fbe45412eea3c5703a32410422586
-m3_t7_T13_ckpt100,M3: final pick 2 (Kaggle 55c6c67042),michael3/t7_T13 checkpoint-100,"r7 alpha 32.0 on k_proj,o_proj,q_proj,v_proj",946176,959db1a2557ead94305bf2a7df688a2d1e1a1baa3a5dad3c331a336d9cf4bf41
-m1_c5_hard,M1 (Kaggle d54eeab861); parent of M2 and M3,michael1/c5_hard final,"r7 alpha 32.0 on k_proj,o_proj,q_proj,v_proj",946176,d254db77c9e35eadefacc141c34d648499ad02af4f9f9cf7d44afd7fffe09b3c
-m2_d6_refilt_r1,"intermediate: first filtered round, parent of M2",michael2/d6_refilt_r1 final,"r7 alpha 32.0 on k_proj,o_proj,q_proj,v_proj",946176,594d015f53e72c5804b22583d074339c3cb245c38695204627e0aec0ee164858
+m2_d6_refilt,M2: final pick 1 (Kaggle 355c7b8d6d),session7/d6_refilt final,"r7 alpha 32.0 on k_proj,o_proj,q_proj,v_proj",946176,83d9cd1a697ada24a9582068adfd0fb8144fbe45412eea3c5703a32410422586
+m3_t7_T13_ckpt100,M3: final pick 2 (Kaggle 55c6c67042),session8/t7_T13 checkpoint-100,"r7 alpha 32.0 on k_proj,o_proj,q_proj,v_proj",946176,959db1a2557ead94305bf2a7df688a2d1e1a1baa3a5dad3c331a336d9cf4bf41
+m1_c5_hard,M1 (Kaggle d54eeab861); parent of M2 and M3,session6/c5_hard final,"r7 alpha 32.0 on k_proj,o_proj,q_proj,v_proj",946176,d254db77c9e35eadefacc141c34d648499ad02af4f9f9cf7d44afd7fffe09b3c
+m2_d6_refilt_r1,"intermediate: first filtered round, parent of M2",session7/d6_refilt_r1 final,"r7 alpha 32.0 on k_proj,o_proj,q_proj,v_proj",946176,594d015f53e72c5804b22583d074339c3cb245c38695204627e0aec0ee164858
 s4_ungated,"submission4; first model that splits, parent of M1",session4/s4_ungated final,"r7 alpha 32.0 on k_proj,o_proj,q_proj,v_proj",946176,f7460d490ba5d32b1a8b3cb47d7dc2cbff31395bf5adb1bc00c9db6e2f45a926
 s5_seed2_ckpt600,submission5; independent seed of the session-4 recipe,session5/s5_seed2 checkpoint-600,"r7 alpha 32.0 on k_proj,o_proj,q_proj,v_proj",946176,e02491a8dd387a0c47ebfdb247452a67d93ab1149c86f6828a8e3d65fb4055ac
 s1_v1_attn_lr3e-5_ckpt100,submission1; first GRPO model,session1/v1_attn_lr3e-5 checkpoint-100,"r7 alpha 32.0 on k_proj,o_proj,q_proj,v_proj",946176,aa51a5e1e5b5ccc8ed15c533fbb55cf6704d4915e3a61e720999084028d30879
