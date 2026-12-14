@@ -23,8 +23,8 @@
 \date{December 2026}
 
 % Private leaderboard scores: fill in after the competition closes on December 13, 2026.
-\newcommand{\privMtwo}{pending}
-\newcommand{\privMthree}{pending}
+\newcommand{\privMtwo}{98.3\%}
+\newcommand{\privMthree}{98.8\%}
 
 \title{Teaching Qwen2.5-0.5B to Split Multiplications with LoRA and GRPO}
 
@@ -46,7 +46,8 @@
 We train a LoRA adapter with 946,176 parameters to improve Qwen2.5-0.5B-Instruct on integer arithmetic, using only GRPO
 on the 1,800 training questions. The frozen model answers 46.3\% of the validation questions and the supplied GRPO
 baseline answers 47.0\%. Our two final submissions answer 98.7\% and 99.3\%, both get 594 of the 600 questions they never
-trained on, and they score 98.3\% and 97.8\% on the public leaderboard. Most of the gain came from two changes. First, we
+trained on, and they score 98.3\% and 97.8\% on the public leaderboard and 98.3\% and 98.8\% on the private one, which
+placed us 49th of 75 teams. Most of the gain came from two changes. First, we
 added a worked example to the prompt, which raised validation accuracy from 54\% to 94\% with the same training
 settings. Second, we gave the model a small extra reward for breaking a two digit multiplication into tens and ones,
 which raised accuracy on the hardest question type, $a \times b - c$, from about 59\% to 90\% on unseen questions. This
@@ -303,29 +304,31 @@ rounds of 150 steps on filtered questions (26 and 15 minutes, plus about 20 minu
 filtering), and M3 trains 100 steps at temperature 1.3 (about 13 minutes). Every run used one NVIDIA T4 on Kaggle,
 usually shared with a second run, and its GPU memory use peaked at 2.3 to 2.8 GiB. All 39 runs together took 1,853
 minutes of training. Both final adapters have 946,176 trainable parameters (Table~\ref{tab:lora}). Our final score is
-the better of their two private scores, \privMtwo{} for M2 and \privMthree{} for M3.
+the better of their two private scores, 98.33\% for M2 (413 of 420) and 98.81\% for M3 (415 of 420), which placed us
+49th of 75 teams, up from 56th on the public leaderboard.
 
 \begin{table}[h]
 \centering\small
-\setlength{\tabcolsep}{4.5pt}
+\setlength{\tabcolsep}{3.5pt}
 \caption{The base model, the supplied baseline and our models. Easy, Medium and Hard are validation accuracy on the 100
 questions of each difficulty, and $a{\times}b{-}c$ is accuracy on the 50 validation questions of that type. Holdout is
-our 300 held out training questions, and Public is the Kaggle public leaderboard (180 questions). The supplied baseline
+our 300 held out training questions, and Public and Private are the Kaggle leaderboards (180 and 420 questions). The
+supplied baseline
 is \texttt{baseline.py} as given, with 150 GRPO steps, groups of 4 and at most 64 new tokens.}
 \label{tab:main}
-\begin{tabular}{lccccccccc}
+\begin{tabular}{lcccccccccc}
 \toprule
-Model & Prompt & Val & Easy & Med. & Hard & $a{\times}b{-}c$ & Holdout & Unseen & Public \\
+Model & Prompt & Val & Easy & Med. & Hard & $a{\times}b{-}c$ & Holdout & Unseen & Public & Private \\
 \midrule
-Frozen base model & starter & 46.3 & 95 & 41 & 3 & 2 & & & \\
-Frozen base model & p2 & 0.0 & 0 & 0 & 0 & 0 & & & \\
-Supplied GRPO baseline & starter & 47.0 & 96 & 43 & 2 & 0 & & & \\
+Frozen base model & starter & 46.3 & 95 & 41 & 3 & 2 & & & & \\
+Frozen base model & p2 & 0.0 & 0 & 0 & 0 & 0 & & & & \\
+Supplied GRPO baseline & starter & 47.0 & 96 & 43 & 2 & 0 & & & & \\
 \midrule
-Session 1 (submission 1) & p1 & 94.3 & 100 & 99 & 84 & 68 & & & 93.3 \\
-Session 4, ungated bonus & p2 & 97.7 & 99 & 99 & 95 & 90 & 98.0 & 587 & 97.8 \\
-M1 & p2 & 99.0 & 100 & 100 & 97 & 94 & 98.3 & 592 & 98.3 \\
-\textbf{M2 (final)} & p2 & \textbf{98.7} & 100 & 100 & 96 & 92 & \textbf{99.3} & \textbf{594} & \textbf{98.3} \\
-\textbf{M3 (final)} & p2 & \textbf{99.3} & 100 & 100 & 98 & 96 & \textbf{98.7} & \textbf{594} & \textbf{97.8} \\
+Session 1 (submission 1) & p1 & 94.3 & 100 & 99 & 84 & 68 & & & 93.3 & 94.8 \\
+Session 4, ungated bonus & p2 & 97.7 & 99 & 99 & 95 & 90 & 98.0 & 587 & 97.8 & 97.9 \\
+M1 & p2 & 99.0 & 100 & 100 & 97 & 94 & 98.3 & 592 & 98.3 & 99.0 \\
+\textbf{M2 (final)} & p2 & \textbf{98.7} & 100 & 100 & 96 & 92 & \textbf{99.3} & \textbf{594} & \textbf{98.3} & \textbf{98.3} \\
+\textbf{M3 (final)} & p2 & \textbf{99.3} & 100 & 100 & 98 & 96 & \textbf{98.7} & \textbf{594} & \textbf{97.8} & \textbf{98.8} \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -399,7 +402,10 @@ mistake except the last is off by exactly 10 or 100.
 by 0.56 points, and our five best submissions there are within one question of each other. We chose using the 600
 unseen questions instead. M2 and M3 tie at 594, and each gets 3 questions right that the other gets wrong, which gives
 this pair the highest expected score for the better of the two on the private leaderboard (99.19\% in our bootstrap
-estimate, against 99.09\% for the next best pair).
+estimate, against 99.09\% for the next best pair). On the private leaderboard the pair scored 98.81\%, 0.4 points
+below our estimate and within one standard error of it. In hindsight, submission 5 (417 of 420) and M1 (416) both did a
+little better there than M3 (415) and M2 (413). These differences are 1 to 4 questions out of 420, the same size as the
+noise we measured, so the 600 unseen questions could not tell these models apart.
 
 \paragraph{Reproducibility.} The repository contains the code each session ran, the executed Kaggle notebook of every
 session, the job scripts and logs of all 39 runs, the predictions of all 190 evaluations, the final adapters and the
@@ -423,7 +429,8 @@ turning the penalty off did not change a single word of M1's completions on the 
   helping.
   \item \textbf{Limitations.} Most settings ran with one seed, and seed 1 shows that whether splitting appears is partly
   luck. Our last improvements are within the noise of a count out of 600, and since we chose checkpoints on the same
-  questions, our scores on them are slightly optimistic. We also did not try supervised fine tuning, which would have
+  questions, our scores on them are slightly optimistic. M2 shows this: it got 99.0\% of the unseen questions right but
+  98.3\% of the private ones. We also did not try supervised fine tuning, which would have
   been a more direct way to teach the split.
 \end{itemize}
 

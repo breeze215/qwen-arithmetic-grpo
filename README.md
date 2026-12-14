@@ -12,10 +12,13 @@ The base model's weights stay frozen. We did not use any supervised fine tuning,
 
 | Submission | Model | Parameters | Validation (300) | Held out training questions (300) | Kaggle public | Kaggle private |
 |---|---|---|---|---|---|---|
-| **M2** | `d6_refilt`: two rounds of filtering by pass rate | 946,176 | 98.7% | 99.3% | 98.3% | *after Dec 13* |
-| **M3** | `t7_T13` step 100: sampling temperature 1.3 | 946,176 | 99.3% | 98.7% | 97.8% | *after Dec 13* |
+| **M2** | `d6_refilt`: two rounds of filtering by pass rate | 946,176 | 98.7% | 99.3% | 98.3% | 98.3% |
+| **M3** | `t7_T13` step 100: sampling temperature 1.3 | 946,176 | 99.3% | 98.7% | 97.8% | **98.8%** |
 | frozen base model | starter prompt, no adapter | 0 | 46.3% | | | |
 | supplied GRPO baseline | `baseline.py`, 150 steps | 540,672 | 47.0% | | | |
+
+**Final result:** a private score of 98.81% (M3, 415 of 420), 49th of 75 teams and up 7 places from 56th on the public
+leaderboard. Every submission's public and private score is in [`results/leaderboard.csv`](results/leaderboard.csv).
 
 Both final models get 594 of the 600 questions they never trained on (validation plus `holdout.csv`). Each gets 6 wrong,
 all of them `a * b - c` questions, and 11 of those 12 answers are off by exactly 10 or 100. In 10 of them the model splits
