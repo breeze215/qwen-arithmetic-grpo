@@ -59,7 +59,7 @@ git clone https://github.com/breeze215/qwen-arithmetic-grpo.git
 cd qwen-arithmetic-grpo
 pip install -r requirements.txt
 
-# Competition data. You need a Kaggle account that has joined the competition; the data isn't included here.
+# Competition data. A Kaggle account is required for this step.
 kaggle competitions download -c nyu-dl-f26-project-2
 unzip nyu-dl-f26-project-2.zip -d data      # data/ should now have train.csv, validation.csv, test.csv, sample_submission.csv
 
