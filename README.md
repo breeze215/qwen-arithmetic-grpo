@@ -8,7 +8,7 @@ Report: [`report/report.pdf`](report/report.pdf)
 
 We improve Qwen2.5-0.5B-Instruct on integer arithmetic with a LoRA adapter of **946,176 trainable parameters** (rank 7 on
 the query, key, value and output projections of all 24 layers), trained only with GRPO on the 1,800 training questions.
-The base model's weights stay frozen and note that we did not use any supervised fine tuning.
+The base model's weights stay frozen. Also, we did not use any supervised fine tuning.
 
 | Submission | Model | Parameters | Validation (300) | Held out training questions (300) | Kaggle public | Kaggle private |
 |---|---|---|---|---|---|---|
