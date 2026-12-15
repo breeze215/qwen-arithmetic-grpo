@@ -118,7 +118,7 @@ python train.py --output runs/t7_T13 --init_adapter runs/c5_hard/adapter --data 
 ```
 
 In the notebooks for sessions 6 to 8, the starting adapters are in `init/` instead of `runs/`. They are the same files,
-and `adapters/adapters.csv` lists their SHA-256 hashes so you can check. The supplied baseline is
+and `adapters/adapters.csv` lists their SHA-256 hashes for verification. The supplied baseline is
 `python baseline.py train --steps 150 --output runs/baseline`.
 
 **Every other run.** Each notebook in `kaggle_runs/` writes out its job scripts before running them. They are saved in
