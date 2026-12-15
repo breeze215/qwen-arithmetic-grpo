@@ -1,7 +1,7 @@
 # Teaching Qwen2.5-0.5B to Split Multiplications with LoRA and GRPO
 
 **Team sharks:** Uvindu Salgado (uis202@nyu.edu) and Michael Wang (mzw2010@nyu.edu). 
-Kaggle competition: *NYU Tandon Deep Learning F26 - Project 2* (arithmetic reasoning with LoRA and GRPO)
+Kaggle competition: *NYU Tandon Deep Learning F26 - Project 2* (arithmetic reasoning with LoRA and GRPO).
 Report: [`report/report.pdf`](report/report.pdf)
 
 We improve Qwen2.5-0.5B-Instruct on integer arithmetic with a LoRA adapter of **946,176 trainable parameters** (rank 7 on
