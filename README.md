@@ -41,7 +41,7 @@ of the partial products is wrong. All 39 training runs, including the ones that 
 | `results.ipynb` | **Start here.** Prints the parameter counts, the main comparison, every run, the controlled variations, the successes and failures and how we chose our two final submissions, and makes every figure. Section 8 runs inference again from the saved adapters and checks it against our logged predictions and submitted files. Our own Kaggle T4 run of it is saved in `results/gpu_rerun/` (every completion matched, and all 600 test answers matched both submissions), and without a GPU the notebook checks those files instead. |
 | `predict.py` | **The exact inference script** we used for every submission: one greedy completion, at most 128 new tokens, a fixed prompt and the starter parser. |
 | `train.py` | LoRA and GRPO training (TRL 0.18.1). Every option we used is a command line flag. |
-| `reward.py`, `baseline.py` | The supplied parser, reward and baseline, unchanged. |
+| `reward.py`, `baseline.py` | The supplied parser, reward and baseline. |
 | `prompts.py`, `shaping.py`, `common.py` | The prompts, the check for a split and the extra rewards, and model loading with our LoRA settings. |
 | `make_holdout.py`, `holdout.csv` | The 300 training questions (50 per question type) we kept out of training as a second evaluation set. |
 | `passrate.py`, `make_filtered.py`, `probe.py` | Sampling each training question many times to measure how often the model gets it right (used for filtering), and how often a model splits. |
